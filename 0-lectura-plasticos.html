@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectura de inicio · Los plásticos y los ODS · 1º ESO</title><style>
+:root{--c:#0c8599;--c2:#0b7285;--cl:#e3fafc;--bg:#f3fbfc;--ok:#2f9e44;--ko:#c92a2a;--hl:#1971c2;--fs:1.12rem}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#1d2733;line-height:1.55;font-size:17px}
+header{background:var(--c);color:#fff;padding:16px 20px}header h1{margin:0;font-size:1.6rem}header p{margin:2px 0 10px;opacity:.9}
+.eb{margin:0 0 4px;font-size:.95rem;opacity:.92;font-weight:600}
+.who input{padding:8px;border-radius:8px;border:0;margin:2px 6px 2px 0;font-size:1rem;width:240px;max-width:100%}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px #0002}
+nav button{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:.95rem}
+nav button.on{background:var(--c);color:#fff}nav button.dn::after{content:" ✓"}
+nav a{border:2px solid #868e96;color:#495057;border-radius:20px;padding:6px 13px;font-weight:700;text-decoration:none;font-size:.92rem;background:#fff}
+main{max-width:900px;margin:0 auto;padding:14px}section{display:none}section.on{display:block}
+h2{color:var(--c);margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 5px #0001}
+.tip{border-left:6px solid #f59f00;background:#fff9db}.key{border-left:6px solid var(--c);background:var(--cl)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #b7e4ea;padding:7px;text-align:left;vertical-align:top}th{background:var(--cl)}
+.act h4{margin:0 0 4px}.act label{display:block;margin:4px 0;cursor:pointer}.act.ok{border:2px solid var(--ok)}.act.ko{border:2px solid var(--ko)}
+button.b,a.b{background:var(--c);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer;margin:6px 6px 0 0;text-decoration:none;display:inline-block}
+button.b:disabled{opacity:.45;cursor:not-allowed}button.g,a.g{background:#868e96}.fb{margin-top:6px;font-weight:600}
+select{padding:6px;border-radius:6px;border:1px solid #9aa5b1;font-size:1rem;max-width:100%;background:#fff}
+select.ok{border:2px solid var(--ok);background:#ebfbee}select.ko{border:2px solid var(--ko);background:#fff5f5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0}.it{justify-content:space-between;border-bottom:1px dashed #e9ecef;padding:4px 0}
+.bar{height:12px;background:#dee2e6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.fill{line-height:2.4}.big{font-size:2.2rem;font-weight:800;color:var(--c)}
+footer{text-align:center;font-size:.8rem;color:#667;padding:18px}
+.int{display:inline-block;font-size:.85rem;font-weight:700;color:#495057;background:#f1f3f5;border-radius:10px;padding:2px 10px;margin-left:6px}
+/* Lectura */
+.herr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:58px;z-index:4;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 5px #0002}
+.herr button{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;font-size:.95rem}
+.herr button.on{background:var(--c);color:#fff}
+#texto{position:relative;font-size:var(--fs);line-height:1.75}
+#texto.facil{letter-spacing:.04em;word-spacing:.12em;line-height:2}
+.ods{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 5px #0001;border-left:10px solid var(--o)}
+.ods.leyendo{box-shadow:0 0 0 4px #ffd43b}
+.ods .badge{flex:none;width:64px;height:64px;border-radius:10px;background:var(--o);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.ods .badge b{font-size:1.6rem}.ods .badge small{font-size:.65rem}
+.ods h2{margin:0 0 4px;font-size:1.15rem;color:var(--o)}.ods p{margin:4px 0}
+.ods .pic{font-size:1.6rem}
+.ods .oye{float:right;border:2px solid var(--o);background:#fff;color:var(--o);border-radius:8px;padding:2px 8px;cursor:pointer;font-weight:700}
+.gl{border-bottom:2px dotted var(--hl);cursor:help;color:var(--hl);font-weight:600}
+#def{position:fixed;z-index:30;max-width:280px;background:#1d2733;color:#fff;border-radius:10px;padding:8px 12px;font-size:.95rem;box-shadow:0 4px 14px #0004;display:none}
+#regla{position:absolute;left:-8px;right:-8px;height:2.1em;background:#ffe06644;border-top:2px solid #fab005;border-bottom:2px solid #fab005;pointer-events:none;display:none;border-radius:4px}
+.prob{border-left-color:#c92a2a}.prob .alerta{color:#c92a2a;font-weight:800}
+.fuente{font-size:.85rem;color:#667}
+textarea{width:100%;min-height:130px;padding:10px;border-radius:10px;border:2px solid #9aa5b1;font:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:var(--c)}.cnt{font-size:.9rem;color:#556}.warn{color:var(--ko);font-weight:700;min-height:1.4em}
+.resp{white-space:pre-wrap;border:1px solid #b7e4ea;border-radius:8px;padding:8px;background:#fff;min-height:50px}
+.pred label{display:block;margin:6px 0;cursor:pointer;font-size:1.05rem}
+.odsg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.odsg span{color:#fff;font-weight:800;border-radius:8px;padding:6px 10px;font-size:.9rem}
+@media print{nav,header .who,section:not(#res),button,.noprint{display:none!important}section#res{display:block!important}body{background:#fff}}
+header{position:relative}
+.lang{display:flex;gap:4px;position:absolute;top:12px;right:14px}
+.lang button{background:transparent;border:2px solid #fff;color:#fff;border-radius:14px;padding:3px 10px;font-weight:800;cursor:pointer;font-size:.9rem;font-family:inherit}
+.lang button.on{background:#fff;color:var(--c)}
+.l1{background:#e7f5ff;border-left:5px solid #1971c2;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.95rem;color:#1d3557;font-weight:400}
+.l1[dir=rtl]{border-left:0;border-right:5px solid #1971c2;text-align:right;font-family:'Noto Naskh Arabic','Geeza Pro',Tahoma,Arial,sans-serif;font-size:1.05rem;line-height:1.8}
+.l1 ul,.l1 ol{margin:4px 0;padding-inline-start:22px}.l1t{display:block;font-weight:800;font-size:.8rem;margin-bottom:2px;color:#1971c2}
+.l1o{color:#1971c2;font-size:.9em}.row .l1{margin:4px 0 0;padding:4px 8px;font-size:.88rem}
+@media(max-width:640px){.lang{position:static;margin-top:8px}.herr{top:0;position:static}}
+@media print{.lang{display:none!important}}
+</style></head><body>
+<header><p class="eb">Tecnología y Digitalización · 1º ESO · Materiales de uso técnico · Para empezar</p><h1>📖 Lectura: 5 formas en que los plásticos ayudan al planeta</h1>
+<div class="who"><input id="nom" placeholder="Nombre y apellidos"><input id="gru" placeholder="Grupo (ej.: 1º ESO B)"></div></header>
+<nav id="nv"></nav>
+<main>
+<section id="antes"><h2>🤔 Antes de leer</h2>
+<div class="card key">La <b>ONU</b> ha puesto <b>17 Objetivos de Desarrollo Sostenible</b> (los <b>ODS</b>): son <b>metas</b> para tener un mundo mejor en el año <b>2030</b>. Cada objetivo tiene un <b>número</b> y un <b>color</b>. Por ejemplo:
+<div class="odsg"><span style="background:#FCC30B">7 · Energía limpia</span><span style="background:#FD9D24">11 · Ciudades sostenibles</span><span style="background:#BF8B2E">12 · Consumo responsable</span><span style="background:#3F7E44">13 · Acción por el clima</span><span style="background:#0A97D9">14 · Vida submarina</span></div></div>
+<div class="card pred"><h4 style="margin:0 0 6px">Antes de leer, ¿qué piensas tú? Los <b>plásticos</b>…</h4>
+<label><input type="radio" name="pred" value="Solo contaminan el planeta"> 😠 …solo contaminan el planeta.</label>
+<label><input type="radio" name="pred" value="Solo ayudan al planeta"> 😊 …solo ayudan al planeta.</label>
+<label><input type="radio" name="pred" value="Ayudan y también contaminan"> 🤔 …ayudan en algunas cosas y contaminan en otras.</label>
+<label><input type="radio" name="pred" value="No lo sé"> 🤷 …no lo sé.</label>
+<p class="fb" id="pfb"></p></div>
+<button class="b" onclick="go(1)">📖 Empezar a leer ▶</button></section>
+
+<section id="lee"><h2>📖 Lee el texto</h2>
+<div class="herr noprint"><button id="todo">🔊 Escuchar todo</button><button id="stop">⏹ Parar</button><button id="amas">A+</button><button id="amenos">A−</button><button id="bfac">👓 Lectura fácil</button><button id="breg">📏 Regla</button><span style="font-size:.85rem;color:#556">Toca las <span class="gl" style="cursor:default">palabras azules</span> para ver qué significan.</span></div>
+<div id="texto"><div id="regla"></div>
+<div class="card" id="intro" style="--o:var(--c)"><button class="oye" data-r="intro">🔊</button><p style="margin-top:0">Mucha gente piensa que el plástico <b>solo contamina</b>. Es verdad que tirarlo mal hace mucho daño. Pero el plástico también se puede usar para <b>cuidar el planeta</b>. Aquí tienes <b>5 ejemplos</b>, cada uno unido a un <b>ODS</b>.</p></div>
+<div class="ods" id="c1" style="--o:#E5B000"><div class="badge" style="background:#FCC30B"><b>7</b><small>ODS</small></div><div><button class="oye" data-r="c1">🔊</button><h2>⚡ 1. Energía limpia y agua</h2>
+<p>Con plástico se fabrican las <b>palas</b> de los <span class="gl" data-d="Molino moderno que produce electricidad con la fuerza del viento.">aerogeneradores</span> y partes de las <span class="gl" data-d="Paneles que producen electricidad con la luz del Sol (paneles fotovoltaicos).">placas solares</span>. Así producimos energía <b>sin contaminar</b>.</p>
+<p>También se hacen de plástico las <b>tuberías</b> y el <span class="gl" data-d="Sistema que echa el agua gota a gota, justo al lado de cada planta.">riego por goteo</span>, que <b>ahorra entre un 30 % y un 60 % de agua</b>.</p></div></div>
+<div class="ods" id="c2" style="--o:#E07B00"><div class="badge" style="background:#FD9D24"><b>11</b><small>ODS</small></div><div><button class="oye" data-r="c2">🔊</button><h2>🏠 2. Ciudades sostenibles</h2>
+<p>Con plástico <span class="gl" data-d="Que ya se ha usado y se ha vuelto a transformar para fabricar algo nuevo.">reciclado</span> se pueden crear <b>nuevos materiales</b> para construir. En los <b>Países Bajos</b>, una empresa quiere construir <b>casas con bolsas de plástico</b> recicladas.</p></div></div>
+<div class="ods" id="c3" style="--o:#9A6E22"><div class="badge" style="background:#BF8B2E"><b>12</b><small>ODS</small></div><div><button class="oye" data-r="c3">🔊</button><h2>♻️ 3. Consumo responsable</h2>
+<p>Muchas empresas de alimentos y de <span class="gl" data-d="Recipiente que guarda un producto: botellas, latas, cajas, bolsas…">envases</span> usan la <span class="gl" data-d="Forma de producir en la que las cosas se usan, se reparan y se reciclan muchas veces, en lugar de tirarlas.">economía circular</span>: intentan que los envases se usen y se reciclen <b>el mayor tiempo posible</b>, en vez de tirarlos a la basura.</p></div></div>
+<div class="ods" id="c4" style="--o:#3F7E44"><div class="badge" style="background:#3F7E44"><b>13</b><small>ODS</small></div><div><button class="oye" data-r="c4">🔊</button><h2>🚗 4. Acción por el clima</h2>
+<p>Las piezas de plástico <b>pesan poco</b>. Si un <b>coche</b> o un <b>avión</b> pesa menos, gasta menos <span class="gl" data-d="Lo que se quema para que funcione un motor: gasolina, gasóleo, queroseno… Salen del petróleo.">combustible</span> y echa menos <span class="gl" data-d="Gases que salen de los tubos de escape y de las fábricas y que contaminan el aire.">gases contaminantes</span>.</p></div></div>
+<div class="ods prob" id="c5" style="--o:#0A97D9"><div class="badge" style="background:#0A97D9"><b>14</b><small>ODS</small></div><div><button class="oye" data-r="c5">🔊</button><h2>🐢 5. Vida submarina</h2>
+<p><span class="alerta">⚠️ Aquí está el problema:</span> cuando tiramos mal el plástico, <b>acaba en el mar</b> y hace daño a peces, tortugas y aves.</p>
+<p>Por eso, desde <b>2011</b>, <b>80 asociaciones de 43 países</b> trabajan juntas para <b>recoger y reciclar</b> el plástico de los océanos.</p></div></div>
+<p class="fuente">Texto adaptado para 1º ESO a partir de «5 aportaciones de los plásticos para alcanzar los ODS» (AmbientePlástico, 2021), recogido en el libro de texto.</p></div>
+<button class="b" onclick="go(2)">✅ Ya lo he leído: a las preguntas ▶</button></section>
+
+<section id="s1"><h2>1. ¿Lo has entendido?</h2><div class="card tip">Elige la respuesta correcta. Puedes volver al <b>texto</b> para buscarla. ⚠️ Tienes <b>2 intentos</b>.</div><div class="q"></div></section>
+<section id="s2"><h2>2. ¿Con qué ODS se relaciona?</h2><div class="card tip">Relaciona cada <b>idea del texto</b> con su <b>ODS</b>.</div><div class="q"></div></section>
+<section id="s3"><h2>3. ¿Verdadero o falso?</h2><div class="card tip">Lee cada frase con atención. Algunas <b>cambian una palabra</b> del texto.</div><div class="q"></div></section>
+<section id="s4"><h2>4. 🏆 Completa el resumen</h2><div class="card tip">Elige la palabra que falta en cada hueco.</div><div class="q"></div></section>
+<section id="s5"><h2>5. ✍️ ¿Y tú qué opinas?</h2>
+<div class="card tip">Esta pregunta la corrige el <b>profesor</b>. Escribe <b>tú</b>: aquí <b>no se puede pegar</b> texto.</div>
+<div class="card"><h4 style="margin-top:0">El texto dice que el plástico <b>ayuda</b> al planeta, pero también que <b>acaba en el mar</b>. ¿Qué puedes hacer <b>tú</b> (en casa, en el instituto…) para que el plástico no acabe en el mar? Escribe <b>al menos 2 ideas</b>.</h4>
+<textarea id="txt" spellcheck="true" placeholder="Escribe aquí tu respuesta (mínimo 30 palabras)…"></textarea>
+<div class="row" style="justify-content:space-between"><span class="cnt" id="cnt">0 palabras · mínimo 30</span><span class="warn" id="warn" aria-live="polite"></span></div>
+<button class="b" id="tok">✔ Guardar respuesta</button><div class="fb" id="tfb"></div></div></section>
+<section id="res"><h2>📄 Resultado</h2>
+<div class="card"><p style="margin-top:0"><b>Alumno/a:</b> <span id="rn">—</span> &nbsp; <b>Grupo:</b> <span id="rg">—</span><br><b>Unidad:</b> Materiales de uso técnico · Lectura de inicio: los plásticos y los ODS &nbsp; <b>Fecha:</b> <span id="rf"></span></p>
+<p><b>Antes de leer pensaba que los plásticos…</b> <span id="rp">—</span></p>
+<table id="rt"></table><p>Nota de comprensión lectora: <span class="big" id="rnota">0</span> / 10</p><div class="bar"><i id="rbar"></i></div>
+<h4>5. ¿Y tú qué opinas? <small style="font-weight:400">(lo corrige el profesor)</small></h4><div class="resp" id="rtxt">—</div></div>
+<div class="card key noprint"><b>Cómo entregar:</b><ol style="margin:6px 0"><li>Escribe tu <b>nombre</b> y tu <b>grupo</b> arriba.</li><li>Pulsa <b>Descargar PDF</b> y elige <b>Guardar como PDF</b>.</li><li>Sube el PDF a tu <b>Drive</b>, <b>adjúntalo</b> en la tarea de <b>Classroom</b> y pulsa <b>Entregar</b>.</li></ol>
+<button class="b" onclick="window.print()">📄 Descargar PDF</button><a class="b g" href="1-naturaleza-producto.html">📘 Ir a los apuntes</a></div></section>
+</main><div id="def" role="tooltip"></div><footer>Carlos Alberto Toledo · 2026</footer>
+<script>
+const INTENTOS=2, ESPERA=10, MINP=30;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+/* ---- Herramientas de lectura ---- */
+let fs=1.12;const setFs=()=>document.documentElement.style.setProperty('--fs',fs+'rem');
+$('#amas').onclick=()=>{fs=Math.min(1.6,fs+.12);setFs()};$('#amenos').onclick=()=>{fs=Math.max(.95,fs-.12);setFs()};
+$('#bfac').onclick=()=>{$('#texto').classList.toggle('facil');$('#bfac').classList.toggle('on')};
+const rg=$('#regla');$('#breg').onclick=()=>{const on=!$('#breg').classList.contains('on');$('#breg').classList.toggle('on',on);rg.style.display=on?'block':'none'};
+$('#texto').addEventListener('pointermove',e=>{if(rg.style.display!='block')return;const r=$('#texto').getBoundingClientRect();rg.style.top=(e.clientY-r.top-rg.offsetHeight/2)+'px'});
+const D=$('#def');$$('.gl[data-d]').forEach(g=>g.onclick=e=>{e.stopPropagation();D.textContent=g.textContent+': '+g.dataset.d;D.style.display='block';const r=g.getBoundingClientRect();D.style.left=Math.max(8,Math.min(innerWidth-290,r.left))+'px';D.style.top=(r.bottom+6)+'px'});
+document.addEventListener('click',()=>D.style.display='none');addEventListener('scroll',()=>D.style.display='none');
+/* Lectura en voz alta */
+const SS=window.speechSynthesis;let voz=null;const pickV=()=>{const v=SS?SS.getVoices():[];voz=v.find(x=>/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null};if(SS){pickV();SS.onvoiceschanged=pickV}
+const txtOf=id=>{const el=document.getElementById(id).cloneNode(true);el.querySelectorAll('.oye,.badge,.l1').forEach(x=>x.remove());return el.textContent.replace(/\s+/g,' ').trim()};
+function habla(ids){if(!SS){alert('Este navegador no puede leer en voz alta.');return}SS.cancel();$$('.leyendo').forEach(x=>x.classList.remove('leyendo'));
+ ids.forEach(id=>{const u=new SpeechSynthesisUtterance(txtOf(id));u.lang='es-ES';if(voz)u.voice=voz;u.rate=.9;u.onstart=()=>{$$('.leyendo').forEach(x=>x.classList.remove('leyendo'));const c=document.getElementById(id);c.classList.add('leyendo');c.scrollIntoView({behavior:'smooth',block:'center'})};u.onend=()=>document.getElementById(id).classList.remove('leyendo');SS.speak(u)})}
+$$('.oye').forEach(b=>b.onclick=()=>habla([b.dataset.r]));$('#todo').onclick=()=>habla(['intro','c1','c2','c3','c4','c5']);$('#stop').onclick=()=>{if(SS)SS.cancel();$$('.leyendo').forEach(x=>x.classList.remove('leyendo'))};
+/* Predicción */
+$$('input[name=pred]').forEach(r=>r.onchange=()=>{$('#pfb').style.color='var(--c)';$('#pfb').textContent='👍 ¡Anotado! Al terminar de leer, comprueba si has cambiado de idea.';res()});
+/* ---- Datos de las preguntas ---- */
+const A=[
+{id:'s1',t:'Test',tipo:'mc',it:[
+ ['¿Qué son los <b>ODS</b>?',['17 metas de la ONU para tener un mundo mejor en 2030','17 tipos de plástico','17 países que reciclan'],0],
+ ['¿Qué se fabrica con plástico para producir <b>energía limpia</b>?',['las palas de los aerogeneradores','el carbón','las centrales de gasolina'],0],
+ ['¿Cuánta <b>agua</b> ahorra el riego por goteo?',['entre un 30 % y un 60 %','un 5 %','toda el agua'],0],
+ ['¿Qué quiere construir una empresa de los <b>Países Bajos</b>?',['casas con bolsas de plástico recicladas','barcos de madera','coches eléctricos'],0],
+ ['¿Por qué un coche con piezas de plástico <b>contamina menos</b>?',['porque pesa menos y gasta menos combustible','porque es más bonito','porque va más rápido'],0],
+ ['Según el texto, ¿cuál es el <b>problema</b> del plástico?',['si lo tiramos mal acaba en el mar','que pesa mucho','que no se puede fabricar'],0]]},
+{id:'s2',t:'ODS',tipo:'sel',op:['ODS 7 · Energía limpia','ODS 11 · Ciudades','ODS 12 · Consumo responsable','ODS 13 · Clima','ODS 14 · Vida submarina'],it:[
+ ['💨 Palas de <b>aerogeneradores</b> y placas solares',0],['🏠 <b>Casas</b> con bolsas de plástico recicladas',1],['♻️ Envases que se <b>reciclan</b> muchas veces (economía circular)',2],['✈️ <b>Aviones</b> más ligeros que gastan menos combustible',3],['🐢 <b>Recoger</b> el plástico de los océanos',4],['💧 <b>Riego por goteo</b> que ahorra agua',0]]},
+{id:'s3',t:'V o F',tipo:'sel',op:['Verdadero','Falso'],it:[
+ ['El plástico <b>solo</b> sirve para contaminar.',1],['Con plástico se fabrican partes de las <b>placas solares</b>.',0],['El riego por goteo <b>gasta más</b> agua que el riego normal.',1],['Un avión que <b>pesa menos</b> gasta menos combustible.',0],['La economía circular consiste en <b>tirar</b> los envases después de usarlos una vez.',1],['Hay asociaciones de <b>43 países</b> que recogen plástico del mar.',0]]},
+{id:'s4',t:'Resumen',tipo:'fill',txt:'Los ODS son {0} objetivos de la ONU para tener un mundo mejor. El plástico ayuda a producir energía {1} y a ahorrar {2}. Como pesa {3}, los coches y los aviones contaminan menos. Pero si lo tiramos mal, acaba en el {4}. Por eso es muy importante {5} el plástico.',
+ h:[[['17','5','100'],0],[['limpia','sucia','cara'],0],[['agua','dinero','tiempo'],0],[['poco','mucho','igual'],0],[['mar','cielo','bosque'],0],[['reciclar','quemar','enterrar'],0]]}];
+const OFF=2;const ST={};
+function build(a){const Q=$('#'+a.id+' .q');let h='';
+ if(a.tipo=='mc'){a.it.forEach((x,i)=>{const o=mix(x[1].map((t,k)=>[t,k]));h+='<div class="card act"><h4>'+(i+1)+'. '+x[0]+'</h4>'+o.map(([t,k])=>'<label><input type="radio" name="'+a.id+i+'" value="'+k+'"> '+t+'</label>').join('')+'</div>'})}
+ if(a.tipo=='sel'){h='<div class="card act">'+mix(a.it.map((x,i)=>[x,i])).map(([x,i])=>'<div class="row it"><span>'+x[0]+'</span><select data-i="'+i+'"><option value="">— elige —</option>'+a.op.map((o,k)=>'<option value="'+k+'">'+o+'</option>').join('')+'</select></div>').join('')+'</div>'}
+ if(a.tipo=='fill'){h='<div class="card act fill">'+a.txt.replace(/\{(\d)\}/g,(m,n)=>{const[o]=a.h[n];return '<select data-i="'+n+'"><option value="">— — —</option>'+mix(o.map((t,k)=>[t,k])).map(([t,k])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select>'})+'</div>'}
+ h+='<button class="b ck">✔ Comprobar</button><span class="int">Intentos: 0 de '+INTENTOS+'</span><button class="b g vt">📖 Volver al texto</button><div class="fb"></div>';Q.innerHTML=h;if(window.supA)supA(a,Q);
+ Q.querySelector('.vt').onclick=()=>go(1);
+ const bc=Q.querySelector('.ck'),fb=Q.querySelector('.fb'),ic=Q.querySelector('.int');let used=0;
+ bc.onclick=()=>{let ok=0,n=0;
+  if(a.tipo=='mc'&&Q.querySelectorAll('input:checked').length<a.it.length){fb.style.color='var(--ko)';fb.textContent='⚠️ Responde todas las preguntas antes de comprobar.';return}
+  if(a.tipo!='mc'&&[...Q.querySelectorAll('select')].some(s=>!s.value)){fb.style.color='var(--ko)';fb.textContent='⚠️ Completa todo antes de comprobar.';return}
+  used++;
+  if(a.tipo=='mc'){Q.querySelectorAll('.act').forEach((c,i)=>{const r=c.querySelector('input:checked');const b=r&&+r.value===a.it[i][2];n++;if(b)ok++;c.classList.toggle('ok',b);c.classList.toggle('ko',!b)})}
+  else{Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i,sol=a.tipo=='sel'?a.it[i][1]:a.h[i][1];const b=+s.value===sol;n++;if(b)ok++;s.classList.toggle('ok',b);s.classList.toggle('ko',!b)})}
+  ST[a.id]=[ok,n,used];ic.textContent='Intentos: '+used+' de '+INTENTOS;const fin=ok==n||used>=INTENTOS;
+  fb.innerHTML=(ok==n?'🎉 ¡Perfecto! ':'')+'Has acertado <b>'+ok+' de '+n+'</b>.'+(fin?(ok<n?' Has gastado tus intentos.':''):' Busca en el <b>texto</b> las marcadas en rojo. Te queda <b>1 intento</b>.');
+  fb.style.color=ok==n?'var(--ok)':'var(--ko)';
+  if(fin){bc.disabled=true;Q.querySelectorAll('select,input').forEach(e=>e.disabled=true);$('#nv').children[A.indexOf(a)+OFF].classList.add('dn');fb.insertAdjacentHTML('beforeend',' <button class="b nx">Siguiente ▶</button>');fb.querySelector('.nx').onclick=()=>go(A.indexOf(a)+OFF+1)}
+  else{bc.disabled=true;let t=ESPERA;bc.textContent='⏳ Espera '+t+' s';const r=setInterval(()=>{t--;if(t<=0){clearInterval(r);bc.disabled=false;bc.textContent='✔ Comprobar'}else bc.textContent='⏳ Espera '+t+' s'},1000)}
+  res()}}
+A.forEach(build);
+/* ---- Opinión: escribir sin pegar ---- */
+const tx=$('#txt'),wc=()=>(tx.value.trim().match(/\S+/g)||[]).length;let prev='';
+const aviso=m=>{$('#warn').textContent=m;setTimeout(()=>{if($('#warn').textContent==m)$('#warn').textContent=''},3500)};
+['paste','drop'].forEach(ev=>tx.addEventListener(ev,e=>{e.preventDefault();aviso('✋ Aquí no se puede pegar: escribe con tus palabras.')}));
+tx.addEventListener('contextmenu',e=>e.preventDefault());
+tx.addEventListener('beforeinput',e=>{if(e.inputType=='insertFromPaste'||e.inputType=='insertFromDrop'){e.preventDefault();aviso('✋ Aquí no se puede pegar: escribe con tus palabras.')}});
+tx.addEventListener('input',()=>{if(tx.value.length-prev.length>25){tx.value=prev;aviso('✋ Escribe letra a letra, sin pegar texto.')}prev=tx.value;const n=wc();$('#cnt').textContent=n+' palabras · mínimo '+MINP;$('#cnt').style.color=n>=MINP?'var(--ok)':'#556';res()});
+$('#tok').onclick=()=>{const n=wc();if(n<MINP){$('#tfb').style.color='var(--ko)';$('#tfb').textContent='⚠️ Te faltan '+(MINP-n)+' palabras.';return}
+ $('#tfb').style.color='var(--ok)';$('#tfb').innerHTML='✅ Respuesta guardada. Aparecerá en el PDF. <button class="b nx">Ver resultado ▶</button>';$('#tfb .nx').onclick=()=>go(secs.length-1);$('#nv').children[OFF+A.length].classList.add('dn');res()};
+/* ---- Navegación ---- */
+const secs=[['antes','🤔 Antes'],['lee','📖 Lectura'],...A.map(a=>[a.id,(A.indexOf(a)+1)+'. '+a.t]),['s5','5. Opina'],['res','📄 Resultado']];
+$('#nv').innerHTML=secs.map(s=>'<button>'+s[1]+'</button>').join('')+'<a href="1-naturaleza-producto.html">📘 Apuntes</a><a href="index.html">🏠 Inicio</a>';
+function go(i){if(SS)SS.cancel();$$('main>section').forEach((s,k)=>s.classList.toggle('on',k==i));$$('#nv button').forEach((b,k)=>b.classList.toggle('on',k==i));if(i==secs.length-1)res();window.scrollTo({top:0,behavior:'smooth'})}
+$$('#nv button').forEach((b,i)=>b.onclick=()=>go(i));go(0);
+/* ---- Resultado ---- */
+function res(){let tot=0;$('#rt').innerHTML='<tr><th>Actividad</th><th>Aciertos</th><th>Intentos</th></tr>'+A.map(a=>{const s=ST[a.id];const n=a.tipo=='fill'?a.h.length:a.it.length;const ok=s?s[0]:0;tot+=ok/n;return '<tr><td>'+$('#'+a.id+' h2').textContent+'</td><td>'+(s?ok+' / '+n:'sin hacer')+'</td><td>'+(s?s[2]:0)+' de '+INTENTOS+'</td></tr>'}).join('');
+ const nota=Math.round(tot/A.length*100)/10;$('#rnota').textContent=String(nota).replace('.',',');$('#rbar').style.width=nota*10+'%';
+ const p=$('input[name=pred]:checked');$('#rp').textContent=p?p.value.toLowerCase():'—';
+ $('#rtxt').textContent=tx.value.trim()?tx.value.trim()+'\n\n('+wc()+' palabras)':'— sin responder —';
+ $('#rn').textContent=$('#nom').value||'—';$('#rg').textContent=$('#gru').value||'—';$('#rf').textContent=new Date().toLocaleDateString('es-ES')}
+['nom','gru'].forEach(i=>$('#'+i).oninput=res);res();
+</script><script>
+window.L1={
+en:{antes:'The <b>UN</b> has <b>17 Sustainable Development Goals (ODS)</b>: goals for a better world in <b>2030</b>. Before reading: what do you think about <b>plastics</b>? Do they only pollute, only help, or both?',
+intro:'Many people think plastic only pollutes. It is true that throwing it away badly is very harmful. But plastic can also help to look after the planet. Here are 5 examples.',
+c1:'<b>Clean energy and water (ODS 7).</b> Plastic is used to make the blades of <b>wind turbines</b> (aerogeneradores) and parts of <b>solar panels</b> (placas solares). Plastic pipes and <b>drip irrigation</b> (riego por goteo) save between 30% and 60% of water.',
+c2:'<b>Sustainable cities (ODS 11).</b> With <b>recycled</b> plastic we can make new building materials. In the Netherlands, a company wants to build <b>houses with plastic bags</b>.',
+c3:'<b>Responsible consumption (ODS 12).</b> Many companies use the <b>circular economy</b> (economía circular): containers (envases) are used and recycled for as long as possible, instead of throwing them away.',
+c4:'<b>Climate action (ODS 13).</b> Plastic parts are <b>light</b>. A lighter car or plane uses less <b>fuel</b> (combustible) and pollutes less.',
+c5:'<b>Life below water (ODS 14).</b> ⚠️ The problem: when we throw plastic away badly, it ends up in the <b>sea</b> and harms fish and turtles. Since 2011, 80 associations from 43 countries collect and recycle plastic from the oceans.',
+s5:'The text says plastic <b>helps</b> the planet, but it also ends up in the <b>sea</b>. What can <b>you</b> do so that plastic does not end up in the sea? Write at least 2 ideas. You can write in Spanish or English. You <b>cannot paste</b> text.',
+res:'Write your <b>name</b> and <b>group</b> at the top. Press <b>Descargar PDF</b>, choose <b>Save as PDF</b> and hand it in on <b>Classroom</b>.'},
+ar:{antes:'وضعت <b>الأمم المتحدة</b> <b>17 هدفًا للتنمية المستدامة (ODS)</b>: أهداف لعالم أفضل في <b>2030</b>. قبل القراءة: ما رأيك في <b>البلاستيك</b>؟ هل يلوّث فقط، أم يساعد فقط، أم الاثنان معًا؟',
+intro:'كثير من الناس يظنون أن البلاستيك يلوّث فقط. صحيح أن رميه بطريقة خاطئة يسبّب ضررًا كبيرًا. لكن البلاستيك يمكن أن يساعد أيضًا في حماية الكوكب. إليك 5 أمثلة.',
+c1:'<b>طاقة نظيفة وماء (ODS 7).</b> يُصنع من البلاستيك ريش <b>توربينات الرياح</b> (aerogeneradores) وأجزاء من <b>الألواح الشمسية</b> (placas solares). الأنابيب البلاستيكية و<b>الري بالتنقيط</b> (riego por goteo) توفّر بين 30% و60% من الماء.',
+c2:'<b>مدن مستدامة (ODS 11).</b> بالبلاستيك <b>المُعاد تدويره</b> يمكن صنع مواد بناء جديدة. في هولندا تريد شركة بناء <b>بيوت من الأكياس البلاستيكية</b>.',
+c3:'<b>استهلاك مسؤول (ODS 12).</b> شركات كثيرة تستعمل <b>الاقتصاد الدائري</b> (economía circular): تُستعمل العبوات (envases) ويُعاد تدويرها أطول وقت ممكن بدل رميها.',
+c4:'<b>العمل المناخي (ODS 13).</b> القطع البلاستيكية <b>خفيفة</b>. السيارة أو الطائرة الأخف تستهلك <b>وقودًا</b> (combustible) أقل وتلوّث أقل.',
+c5:'<b>الحياة تحت الماء (ODS 14).</b> ⚠️ المشكلة: عندما نرمي البلاستيك بطريقة خاطئة يصل إلى <b>البحر</b> ويؤذي الأسماك والسلاحف. منذ 2011 تجمع 80 جمعية من 43 دولة البلاستيك من المحيطات وتعيد تدويره.',
+s5:'يقول النص إن البلاستيك <b>يساعد</b> الكوكب، لكنه يصل أيضًا إلى <b>البحر</b>. ماذا يمكنك <b>أنت</b> أن تفعل حتى لا يصل البلاستيك إلى البحر؟ اكتب فكرتين على الأقل. يمكنك الكتابة بالإسبانية أو بالعربية. <b>لا يمكن لصق</b> نص.',
+res:'اكتب <b>اسمك</b> و<b>صفّك</b> في الأعلى. اضغط <b>Descargar PDF</b>، اختر <b>حفظ بصيغة PDF</b> وسلّمه في <b>Classroom</b>.'}};
+window.L1A={
+en:{s1:{tip:'Choose the correct answer. You can go back to the text. You have <b>2 tries</b>.',it:[
+ ['What are the ODS?',['17 UN goals for a better world in 2030','17 types of plastic','17 countries that recycle']],
+ ['What is made with plastic to produce clean energy?',['wind turbine blades','coal','petrol power stations']],
+ ['How much water does drip irrigation save?',['between 30% and 60%','5%','all the water']],
+ ['What does a company in the Netherlands want to build?',['houses with recycled plastic bags','wooden boats','electric cars']],
+ ['Why does a car with plastic parts pollute less?',['it is lighter and uses less fuel','it is nicer','it goes faster']],
+ ['According to the text, what is the problem with plastic?',['if we throw it away badly, it ends up in the sea','it is very heavy','it cannot be made']]]},
+ s2:{tip:'Match each idea from the text with its goal (ODS).',op:['ODS 7 clean energy','ODS 11 cities','ODS 12 responsible consumption','ODS 13 climate','ODS 14 life below water'],it:['wind turbine blades and solar panels','houses made with recycled plastic bags','containers recycled many times (circular economy)','lighter planes that use less fuel','collecting plastic from the oceans','drip irrigation that saves water']},
+ s3:{tip:'True (verdadero) or false (falso)? Some sentences change one word from the text.',op:['true','false'],it:['Plastic is only used to pollute.','Plastic is used to make parts of solar panels.','Drip irrigation uses more water than normal irrigation.','A lighter plane uses less fuel.','The circular economy means throwing containers away after using them once.','Associations from 43 countries collect plastic from the sea.']},
+ s4:{tip:'Choose the missing word for each gap.',txt:'The ODS are ___ UN goals. Plastic helps to produce ___ energy and to save ___. Because it weighs ___, cars and planes pollute less. But if we throw it away badly, it ends up in the ___. That is why it is very important to ___ plastic.',h:[{'17':'17','5':'5','100':'100'},{'limpia':'clean','sucia':'dirty','cara':'expensive'},{'agua':'water','dinero':'money','tiempo':'time'},{'poco':'little','mucho':'a lot','igual':'the same'},{'mar':'sea','cielo':'sky','bosque':'forest'},{'reciclar':'recycle','quemar':'burn','enterrar':'bury'}]}},
+ar:{s1:{tip:'اختر الجواب الصحيح. يمكنك الرجوع إلى النص. لديك <b>محاولتان</b>.',it:[
+ ['ما هي أهداف التنمية المستدامة (ODS)؟',['17 هدفًا للأمم المتحدة لعالم أفضل في 2030','17 نوعًا من البلاستيك','17 دولة تعيد التدوير']],
+ ['ماذا يُصنع من البلاستيك لإنتاج طاقة نظيفة؟',['ريش توربينات الرياح','الفحم','محطات البنزين']],
+ ['كم يوفّر الري بالتنقيط من الماء؟',['بين 30% و60%','5%','كل الماء']],
+ ['ماذا تريد شركة في هولندا أن تبني؟',['بيوتًا من أكياس بلاستيكية معاد تدويرها','قوارب خشبية','سيارات كهربائية']],
+ ['لماذا تلوّث السيارة ذات القطع البلاستيكية أقل؟',['لأنها أخف وتستهلك وقودًا أقل','لأنها أجمل','لأنها أسرع']],
+ ['حسب النص، ما مشكلة البلاستيك؟',['إذا رميناه بطريقة خاطئة يصل إلى البحر','أنه ثقيل جدًا','أنه لا يمكن صنعه']]]},
+ s2:{tip:'اربط كل فكرة من النص بهدفها (ODS).',op:['ODS 7 طاقة نظيفة','ODS 11 مدن','ODS 12 استهلاك مسؤول','ODS 13 مناخ','ODS 14 حياة تحت الماء'],it:['ريش توربينات الرياح والألواح الشمسية','بيوت من أكياس بلاستيكية معاد تدويرها','عبوات يُعاد تدويرها مرات كثيرة (اقتصاد دائري)','طائرات أخف تستهلك وقودًا أقل','جمع البلاستيك من المحيطات','ري بالتنقيط يوفّر الماء']},
+ s3:{tip:'صحيح (verdadero) أم خطأ (falso)؟ بعض الجمل تغيّر كلمة من النص.',op:['صحيح','خطأ'],it:['البلاستيك يُستعمل للتلويث فقط.','يُصنع من البلاستيك أجزاء من الألواح الشمسية.','الري بالتنقيط يستهلك ماءً أكثر من الري العادي.','الطائرة الأخف تستهلك وقودًا أقل.','الاقتصاد الدائري يعني رمي العبوات بعد استعمالها مرة واحدة.','جمعيات من 43 دولة تجمع البلاستيك من البحر.']},
+ s4:{tip:'اختر الكلمة الناقصة لكل فراغ.',txt:'أهداف التنمية المستدامة هي ___ هدفًا للأمم المتحدة. البلاستيك يساعد على إنتاج طاقة ___ وتوفير ___. لأنه وزنه ___، السيارات والطائرات تلوّث أقل. لكن إذا رميناه بطريقة خاطئة يصل إلى ___. لذلك من المهم جدًا أن ___ البلاستيك.',h:[{'17':'17','5':'5','100':'100'},{'limpia':'نظيفة','sucia':'متّسخة','cara':'غالية'},{'agua':'الماء','dinero':'المال','tiempo':'الوقت'},{'poco':'قليل','mucho':'كثير','igual':'نفسه'},{'mar':'البحر','cielo':'السماء','bosque':'الغابة'},{'reciclar':'نعيد تدوير','quemar':'نحرق','enterrar':'ندفن'}]}}};
+window.onLang=function(l){if(typeof A==='undefined')return;A.forEach(a=>supA(a,document.querySelector('#'+a.id+' .q')))};
+/* ===== Apoyo en otros idiomas (inglés / árabe). El español siempre se mantiene visible. ===== */
+(function(){
+const TIT={en:'🇬🇧 Help in English',ar:'🌍 مساعدة بالعربية'};
+let cur='es';try{cur=localStorage.getItem('mec-lang')||'es'}catch(e){}
+const hd=document.querySelector('header');
+const bar=document.createElement('div');bar.className='lang noprint';bar.setAttribute('aria-label','Idioma / Language / اللغة');
+bar.innerHTML='<button data-l="es" title="Español">ES</button><button data-l="en" title="English">EN</button><button data-l="ar" title="العربية">ع</button>';
+hd.appendChild(bar);
+const box=(l,html,extra)=>{const d=document.createElement('div');d.className='l1'+(extra?' '+extra:'');if(l=='ar')d.dir='rtl';d.innerHTML=html;return d};
+window.LANG=()=>cur;window.l1box=box;window.L1TIT=TIT;
+function apply(l){cur=l;try{localStorage.setItem('mec-lang',l)}catch(e){}
+ bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+ document.querySelectorAll('.l1,.l1o').forEach(e=>e.remove());
+ document.querySelectorAll('option[data-t]').forEach(o=>o.textContent=o.dataset.t);
+ if(l=='es'){if(window.onLang)window.onLang(l);return}
+ const L=(window.L1||{})[l];
+ if(L)for(const id in L){const s=document.getElementById(id);if(!s)continue;const h=s.querySelector('h2');const d=box(l,'<span class="l1t">'+TIT[l]+'</span>'+L[id]);if(id=='intro')s.appendChild(d);else h?h.parentElement.appendChild(d):s.prepend(d);if(/^(antes|s5|res)$/.test(id)){d.remove();h.after(d)}}
+ if(window.onLang)window.onLang(l)}
+bar.querySelectorAll('button').forEach(b=>b.onclick=()=>apply(b.dataset.l));
+window.applyLang=apply;apply(cur);
+})();
+function supA(a,Q){const l=window.LANG?LANG():'es';if(l=='es'||!window.L1A||!L1A[l])return;const T=L1A[l][a.id];if(!T)return;
+ const sec=document.getElementById(a.id);if(T.tip&&!sec.querySelector(':scope>.l1')){sec.querySelector('h2').after(l1box(l,'<span class="l1t">'+L1TIT[l]+'</span>'+T.tip))}
+ if(a.tipo=='mc'){Q.querySelectorAll('.act').forEach((c,i)=>{const t=T.it[i];if(!t)return;c.querySelector('h4').after(l1box(l,t[0]));c.querySelectorAll('label').forEach(lb=>{const k=+lb.querySelector('input').value;const sp=document.createElement('span');sp.className='l1o';sp.style.marginLeft='14px';sp.style.display='inline-block';if(l=='ar')sp.dir='rtl';sp.textContent=t[1][k];lb.appendChild(sp)})})}
+ if(a.tipo=='sel'){Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i;const sp=s.closest('.row').querySelector('span');if(T.it[i])sp.appendChild(l1box(l,T.it[i]));s.querySelectorAll('option').forEach((o,k)=>{if(!k)return;o.dataset.t=o.dataset.t||o.textContent;o.textContent=o.dataset.t+' · '+T.op[k-1]})})}
+ if(a.tipo=='fill'){const c=Q.querySelector('.fill');c.after(l1box(l,T.txt));Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i;s.querySelectorAll('option').forEach(o=>{if(!o.value)return;o.dataset.t=o.dataset.t||o.textContent;const tr=(T.h&&T.h[i]&&T.h[i][o.dataset.t]);if(tr&&tr!==o.dataset.t)o.textContent=o.dataset.t+' · '+tr})})}}
+</script>
+</body></html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Actividades · 4. El taller y el reciclaje · 1º ESO</title><style>
+:root{--c:#0c8599;--c2:#0b7285;--cl:#e3fafc;--bg:#f3fbfc;--ok:#2f9e44;--ko:#c92a2a;--hl:#1971c2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#1d2733;line-height:1.55;font-size:17px}
+header{background:var(--c);color:#fff;padding:16px 20px}header h1{margin:0;font-size:1.6rem}header p{margin:2px 0 10px;opacity:.9}
+.eb{margin:0 0 4px;font-size:.95rem;opacity:.92;font-weight:600}
+.who input{padding:8px;border-radius:8px;border:0;margin:2px 6px 2px 0;font-size:1rem;width:240px;max-width:100%}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px #0002}
+nav button{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:.95rem}
+nav button.on{background:var(--c);color:#fff}nav button.dn::after{content:" ✓"}
+nav a{border:2px solid #868e96;color:#495057;border-radius:20px;padding:6px 13px;font-weight:700;text-decoration:none;font-size:.92rem;background:#fff}
+main{max-width:900px;margin:0 auto;padding:14px}section{display:none}section.on{display:block}
+h2{color:var(--c);margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 5px #0001}
+.tip{border-left:6px solid #f59f00;background:#fff9db}.key{border-left:6px solid var(--c);background:var(--cl)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #b7e4ea;padding:7px;text-align:left;vertical-align:top}th{background:var(--cl)}
+.act h4{margin:0 0 4px}
+.act label{display:block;margin:4px 0;cursor:pointer}.act.ok{border:2px solid var(--ok)}.act.ko{border:2px solid var(--ko)}
+button.b,a.b{background:var(--c);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer;margin:6px 6px 0 0;text-decoration:none;display:inline-block}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button.g,a.g{background:#868e96}.fb{margin-top:6px;font-weight:600}
+select{padding:6px;border-radius:6px;border:1px solid #9aa5b1;font-size:1rem;max-width:100%;background:#fff}
+select.ok{border:2px solid var(--ok);background:#ebfbee}select.ko{border:2px solid var(--ko);background:#fff5f5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0}.it{justify-content:space-between;border-bottom:1px dashed #e9ecef;padding:4px 0}
+.bar{height:12px;background:#dee2e6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.fill{line-height:2.4}.big{font-size:2.2rem;font-weight:800;color:var(--c)}
+footer{text-align:center;font-size:.8rem;color:#667;padding:18px}
+.int{display:inline-block;font-size:.85rem;font-weight:700;color:#495057;background:#f1f3f5;border-radius:10px;padding:2px 10px;margin-left:6px}
+.locked select,.locked input,.locked .tg,.locked .mv{pointer-events:none}
+/* Cajas (clasificar) */
+.bank{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:8px;border-radius:10px;background:var(--cl)}
+.tg{display:inline-block;background:#fff;border:2px solid var(--c);color:#1d2733;border-radius:16px;padding:3px 10px;font-weight:700;cursor:pointer;user-select:none;font-size:.92rem;margin:2px}
+.tg.sel{background:var(--c);color:#fff;box-shadow:0 0 0 3px #99e9f2}.tg.ok{border-color:var(--ok);background:#ebfbee}.tg.ko{border-color:var(--ko);background:#fff5f5}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}@media(max-width:620px){.boxes{grid-template-columns:repeat(2,1fr)}}
+.box{border:2px solid var(--x);border-radius:12px;padding:6px;text-align:center;cursor:pointer;min-height:110px;background:#fff}
+.box>b{color:var(--x)}.drop{min-height:56px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;margin-top:4px}
+/* Ordenar */
+.ord{list-style:none;margin:0;padding:0}.ord li{display:flex;align-items:center;gap:8px;border:2px solid #dee2e6;border-radius:10px;padding:6px 8px;margin:5px 0;background:#fff;transition:transform .2s}
+.ord li .n{font-weight:800;color:var(--c);min-width:1.6em}.ord li .tx{flex:1}.ord li.ok{border-color:var(--ok);background:#ebfbee}.ord li.ko{border-color:var(--ko);background:#fff5f5}
+.mv{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:8px;width:36px;height:32px;font-size:1rem;cursor:pointer;font-weight:800}
+/* Escribe */
+textarea{width:100%;min-height:150px;padding:10px;border-radius:10px;border:2px solid #9aa5b1;font:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:var(--c)}.cnt{font-size:.9rem;color:#556}.warn{color:var(--ko);font-weight:700;min-height:1.4em}
+.resp{white-space:pre-wrap;border:1px solid #b7e4ea;border-radius:8px;padding:8px;background:#fff;min-height:60px}
+@media print{nav,header .who,section:not(#res),button,.noprint{display:none!important}section#res{display:block!important}body{background:#fff}}
+header{position:relative}
+.lang{display:flex;gap:4px;position:absolute;top:12px;right:14px}
+.lang button{background:transparent;border:2px solid #fff;color:#fff;border-radius:14px;padding:3px 10px;font-weight:800;cursor:pointer;font-size:.9rem;font-family:inherit}
+.lang button.on{background:#fff;color:var(--c)}
+.l1{background:#e7f5ff;border-left:5px solid #1971c2;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.95rem;color:#1d3557;font-weight:400}
+.l1[dir=rtl]{border-left:0;border-right:5px solid #1971c2;text-align:right;font-family:'Noto Naskh Arabic','Geeza Pro',Tahoma,Arial,sans-serif;font-size:1.05rem;line-height:1.8}
+.l1 ul,.l1 ol{margin:4px 0;padding-inline-start:22px}.l1t{display:block;font-weight:800;font-size:.8rem;margin-bottom:2px;color:#1971c2}
+.l1o{color:#1971c2;font-size:.9em}.row .l1{margin:4px 0 0;padding:4px 8px;font-size:.88rem}
+@media(max-width:640px){.lang{position:static;margin-top:8px}}
+@media print{.lang{display:none!important}}
+</style></head><body>
+<header><p class="eb">Tecnología y Digitalización · 1º ESO · Materiales de uso técnico · Parte 4 de 4</p><h1>🧩 Actividades: El taller y el reciclaje</h1>
+<div class="who"><input id="nom" placeholder="Nombre y apellidos"><input id="gru" placeholder="Grupo (ej.: 1º ESO B)"></div></header>
+<nav id="nv"></nav>
+<main>
+<section id="s1"><h2>1. Test: ¿lo has entendido?</h2><div class="card tip">Elige la respuesta correcta en cada pregunta y pulsa <b>Comprobar</b>. ⚠️ Solo tienes <b>2 intentos</b>: piensa antes de pulsar.</div><div class="q"></div></section>
+<section id="s2"><h2>2. 🧩 Puzle: el orden del taller</h2><div class="card tip">Ordena las operaciones para fabricar una pieza. Usa las flechas <b>▲ ▼</b>.</div><div class="q"></div></section>
+<section id="s3"><h2>3. 🪚 ¿Qué herramienta uso?</h2><div class="card tip">Elige la <b>herramienta</b> para cada trabajo.</div><div class="q"></div></section>
+<section id="s4"><h2>4. ⛑️ ¿Seguro o peligroso?</h2><div class="card tip">Toca cada <b>acción</b> y después la caja correcta.</div><div class="q"></div></section>
+<section id="s5"><h2>5. 🗑️ ¿A qué contenedor va?</h2><div class="card tip">Toca un <b>residuo</b> y después su <b>contenedor</b>.</div><div class="q"></div></section>
+<section id="s6"><h2>6. 🏆 Reto: completa el resumen</h2><div class="card tip">Elige la palabra que falta en cada hueco.</div><div class="q"></div></section>
+<section id="s7"><h2>7. ✍️ Plan de las 3 R</h2>
+<div class="card tip">Esta pregunta la corrige el <b>profesor</b>. Escribe <b>tú</b>: aquí <b>no se puede pegar</b> texto.</div>
+<div class="card"><h4 style="margin-top:0">Piensa en tu <b>casa</b> o en el <b>instituto</b> y escribe:</h4>
+<ol style="margin:4px 0 10px"><li>Una idea para <b>reducir</b> residuos.</li><li>Una idea para <b>reutilizar</b> un objeto (¿para qué lo usarías?).</li><li>Qué <b>reciclas</b> ya y en qué contenedor.</li><li>¿Por qué crees que es importante? Acuérdate de la <b>Sierra Minera</b>.</li></ol>
+<textarea id="txt" spellcheck="true" placeholder="Escribe aquí tu respuesta (mínimo 40 palabras)…"></textarea>
+<div class="row" style="justify-content:space-between"><span class="cnt" id="cnt">0 palabras · mínimo 40</span><span class="warn" id="warn" aria-live="polite"></span></div>
+<button class="b" id="tok">✔ Guardar respuesta</button><div class="fb" id="tfb"></div></div></section>
+<section id="res"><h2>📄 Resultado</h2>
+<div class="card"><p style="margin-top:0"><b>Alumno/a:</b> <span id="rn">—</span> &nbsp; <b>Grupo:</b> <span id="rg">—</span><br><b>Unidad:</b> Materiales de uso técnico · Parte 4 · Actividades &nbsp; <b>Fecha:</b> <span id="rf"></span></p>
+<table id="rt"></table><p>Nota de las actividades 1 a 6: <span class="big" id="rnota">0</span> / 10</p><div class="bar"><i id="rbar"></i></div>
+<h4>7. Plan de las 3 R <small style="font-weight:400">(lo corrige el profesor)</small></h4><div class="resp" id="rtxt">—</div></div>
+<div class="card key noprint"><b>Cómo entregar:</b><ol style="margin:6px 0"><li>Escribe tu <b>nombre</b> y tu <b>grupo</b> arriba.</li><li>Pulsa <b>Descargar PDF</b> y elige <b>Guardar como PDF</b>.</li><li>Sube el PDF a tu <b>Drive</b>, <b>adjúntalo</b> en la tarea de <b>Classroom</b> y pulsa <b>Entregar</b>.</li></ol>
+<button class="b" onclick="window.print()">📄 Descargar PDF</button><a class="b g" href="4-taller-reciclaje.html#tareas">📘 Volver a los apuntes</a></div></section>
+</main><footer>Carlos Alberto Toledo · 2026</footer>
+<script>
+const INTENTOS=2, ESPERA=10; /* intentos de «Comprobar» por actividad y segundos de espera entre ellos */
+const MINP=40; /* palabras mínimas de la actividad 7 */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+/* ---- Datos ---- */
+const A=[
+{id:'s1',t:'Test',tipo:'mc',it:[
+ ['¿Para qué sirve el <b>tornillo de banco</b>?',['para <b>sujetar</b> la pieza mientras trabajamos','para cortar madera','para medir'],0],
+ ['¿Qué pieza mueve la <b>mordaza móvil</b>?',['el <b>husillo</b>, al girar la palanca','el yunque','la base'],0],
+ ['Las <b>virutas</b> de la mesa…',['se limpian con un <b>cepillo</b>','se soplan','se dejan en la mesa'],0],
+ ['¿Qué R es la <b>mejor</b> para el planeta?',['<b>reducir</b>','reciclar','tirar'],0],
+ ['Las <b>pilas</b> se llevan…',['al <b>punto limpio</b>','al contenedor amarillo','al contenedor gris'],0],
+ ['En la bahía de <b>Portmán</b>…',['se vertieron <b>residuos de las minas</b> durante más de 30 años','se construyó un puerto deportivo','se fabricaban plásticos'],0]]},
+{id:'s2',t:'Puzle',tipo:'orden',it:['📏 Medir','✏️ Marcar','🗜️ Sujetar','🪚 Cortar','🪵 Limar y lijar','🔨 Unir']},
+{id:'s3',t:'Herramientas',tipo:'sel',op:['Serrucho','Sierra de arco','Segueta','Tijeras de chapa','Hilo caliente','Taladradora','Lima','Tornillo de banco','Flexómetro'],it:[
+ ['🪵 Cortar una tabla de madera',0],['🔩 Cortar un tubo de metal',1],['🌸 Recortar curvas en madera fina',2],['🥫 Cortar una lámina de aluminio',3],['🧊 Cortar porexpán',4],['🕳️ Hacer un agujero',5],['🪒 Quitar las rebabas de un metal',6],['🗜️ Sujetar la pieza',7],['📏 Medir una tabla',8]]},
+{id:'s4',t:'Seguridad',tipo:'caja',op:[['✅ Seguro','#2f9e44'],['❌ Peligroso','#c92a2a']],it:[
+ ['Sujetar la pieza antes de cortar',0],['Ponerse gafas para limar',0],['Tener la mesa ordenada',0],['Desenchufar la pistola al terminar',0],['Avisar si una herramienta está rota',0],
+ ['Soplar las virutas',1],['Cortar hacia la mano',1],['Correr por el taller',1],['Usar una herramienta rota',1],['Dejar el cúter abierto en la mesa',1]]},
+{id:'s5',t:'Contenedores',tipo:'caja',op:[['🟡 Amarillo','#e0a800'],['🔵 Azul','#1971c2'],['🟢 Verde','#2f9e44'],['🟤 Marrón','#8d5524'],['⚪ Gris','#868e96'],['🔴 Punto limpio','#e03131']],it:[
+ ['Lata',0],['Brik',0],['Bolsa de plástico',0],['Revista',1],['Caja de cereales',1],['Tarro de mermelada',2],['Botella de vidrio',2],['Cáscara de huevo',3],['Restos de fruta',3],['Colilla',4],['Pañal',4],['Pila',5],['Bombilla de bajo consumo',5],['Aceite usado',5]]},
+{id:'s6',t:'Reto',tipo:'fill',txt:'Antes de cortar hay que {0} la pieza con el tornillo de banco. Para cortar madera se usa el {1} y para cortar metal, la {2}. Las virutas no se {3}. La regla de las 3 R es reducir, {4} y reciclar. El papel va al contenedor {5}. En la Sierra Minera, los residuos tienen metales {6}.',
+ h:[[['sujetar','pintar','mojar'],0],[['serrucho','martillo','flexómetro'],0],[['sierra de arco','lija','escuadra'],0],[['soplan','barren','recogen'],0],[['reutilizar','romper','quemar'],0],[['azul','verde','amarillo'],0],[['pesados','ligeros','preciosos'],0]]}];
+const ST={};
+/* ---- Construcción ---- */
+let selT=null;
+function build(a){const Q=$('#'+a.id+' .q');let h='';
+ if(a.tipo=='mc'){a.it.forEach((x,i)=>{const o=mix(x[1].map((t,k)=>[t,k]));h+='<div class="card act"><h4>'+(i+1)+'. '+x[0]+'</h4>'+o.map(([t,k])=>'<label><input type="radio" name="'+a.id+i+'" value="'+k+'"> '+t.replace(/<\/?b>/g,'')+'</label>').join('')+'</div>'})}
+ if(a.tipo=='sel'){h='<div class="card act">'+mix(a.it.map((x,i)=>[x,i])).map(([x,i])=>'<div class="row it"><span>'+x[0]+'</span><select data-i="'+i+'"><option value="">— elige —</option>'+a.op.map((o,k)=>'<option value="'+k+'">'+o+'</option>').join('')+'</select></div>').join('')+'</div>'}
+ if(a.tipo=='fill'){h='<div class="card act fill">'+a.txt.replace(/\{(\d)\}/g,(m,n)=>{const[o]=a.h[n];return '<select data-i="'+n+'"><option value="">— — —</option>'+mix(o.map((t,k)=>[t,k])).map(([t,k])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select>'})+'</div>'}
+ if(a.tipo=='caja'){h='<div class="card act"><b>Etiquetas:</b><div class="bank">'+mix(a.it.map((x,i)=>[x,i])).map(([x,i])=>'<span class="tg" data-i="'+i+'">'+x[0]+'</span>').join('')+'</div><div class="boxes">'+a.op.map((o,k)=>'<div class="box" data-k="'+k+'" style="--x:'+o[1]+'"><b>'+o[0]+'</b><div class="drop"></div></div>').join('')+'</div></div>'}
+ if(a.tipo=='orden'){let o;do{o=mix(a.it.map((t,i)=>i))}while(o.every((v,k)=>v==k));h='<div class="card act"><ol class="ord">'+o.map(i=>'<li data-i="'+i+'"><span class="n"></span><span class="tx">'+a.it[i]+'</span><button class="mv" data-d="-1" aria-label="Subir">▲</button><button class="mv" data-d="1" aria-label="Bajar">▼</button></li>').join('')+'</ol></div>'}
+ h+='<button class="b ck">✔ Comprobar</button><span class="int">Intentos: 0 de '+INTENTOS+'</span><div class="fb"></div>';Q.innerHTML=h;if(window.supA)supA(a,Q);
+ /* interacción de las cajas */
+ if(a.tipo=='caja'){const bank=Q.querySelector('.bank');
+  Q.querySelectorAll('.tg').forEach(t=>t.onclick=e=>{e.stopPropagation();
+   if(selT&&selT!==t&&Q.contains(selT)&&t.parentElement.classList.contains('drop')){t.parentElement.appendChild(selT);selT.classList.remove('sel','ok','ko');selT=null;return}
+   if(t.parentElement.classList.contains('drop')){bank.appendChild(t);t.classList.remove('ok','ko','sel');if(selT===t)selT=null;return}
+   if(selT===t){t.classList.remove('sel');selT=null;return}if(selT)selT.classList.remove('sel');selT=t;t.classList.add('sel')});
+  Q.querySelectorAll('.box').forEach(b=>b.onclick=()=>{if(!selT||!Q.contains(selT))return;b.querySelector('.drop').appendChild(selT);selT.classList.remove('sel','ok','ko');selT=null})}
+ /* interacción del puzle */
+ if(a.tipo=='orden'){const ol=Q.querySelector('.ord');const num=()=>ol.querySelectorAll('li').forEach((li,k)=>li.querySelector('.n').textContent=(k+1)+'.');num();
+  ol.onclick=e=>{const b=e.target.closest('.mv');if(!b)return;const li=b.closest('li');li.parentElement.querySelectorAll('li').forEach(x=>x.classList.remove('ok','ko'));
+   if(b.dataset.d=='-1'&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);if(b.dataset.d=='1'&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);num()}}
+ const bc=Q.querySelector('.ck'),fb=Q.querySelector('.fb'),ic=Q.querySelector('.int');let used=0;
+ bc.onclick=()=>{let ok=0,n=0;
+  if(a.tipo=='mc'){if(Q.querySelectorAll('input:checked').length<a.it.length){fb.style.color='var(--ko)';fb.textContent='⚠️ Responde todas las preguntas antes de comprobar.';return}}
+  if(a.tipo=='sel'||a.tipo=='fill'){if([...Q.querySelectorAll('select')].some(s=>!s.value)){fb.style.color='var(--ko)';fb.textContent='⚠️ Completa todo antes de comprobar.';return}}
+  if(a.tipo=='caja'){if(Q.querySelector('.bank .tg')){fb.style.color='var(--ko)';fb.textContent='⚠️ Coloca todas las etiquetas en una caja antes de comprobar.';return}}
+  used++;
+  if(a.tipo=='mc'){Q.querySelectorAll('.act').forEach((c,i)=>{const r=c.querySelector('input:checked');const b=r&&+r.value===a.it[i][2];n++;if(b)ok++;c.classList.toggle('ok',b);c.classList.toggle('ko',!b)})}
+  else if(a.tipo=='caja'){Q.querySelectorAll('.box').forEach(bx=>bx.querySelectorAll('.tg').forEach(t=>{const b=a.it[+t.dataset.i][1]==+bx.dataset.k;n++;if(b)ok++;t.classList.toggle('ok',b);t.classList.toggle('ko',!b)}))}
+  else if(a.tipo=='orden'){Q.querySelectorAll('.ord li').forEach((li,k)=>{const b=+li.dataset.i===k;n++;if(b)ok++;li.classList.toggle('ok',b);li.classList.toggle('ko',!b)})}
+  else{Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i,sol=a.tipo=='sel'?a.it[i][1]:a.h[i][1];const b=+s.value===sol;n++;if(b)ok++;s.classList.toggle('ok',b);s.classList.toggle('ko',!b)})}
+  ST[a.id]=[ok,n,used];ic.textContent='Intentos: '+used+' de '+INTENTOS;
+  const fin=ok==n||used>=INTENTOS;
+  fb.innerHTML=(ok==n?'🎉 ¡Perfecto! ':'')+'Has acertado <b>'+ok+' de '+n+'</b>.'+(fin?(ok<n?' Has gastado tus intentos: esta es tu nota en esta actividad.':''):' Revisa las marcadas en rojo. Te queda <b>1 intento</b>.');
+  fb.style.color=ok==n?'var(--ok)':'var(--ko)';
+  if(fin){bc.disabled=true;Q.classList.add('locked');Q.querySelectorAll('select,input').forEach(e=>e.disabled=true);$('#nv').children[A.indexOf(a)].classList.add('dn');
+   fb.insertAdjacentHTML('beforeend',' <button class="b nx">Siguiente ▶</button>');fb.querySelector('.nx').onclick=()=>go(A.indexOf(a)+1)}
+  else{bc.disabled=true;let t=ESPERA;bc.textContent='⏳ Espera '+t+' s';const r=setInterval(()=>{t--;if(t<=0){clearInterval(r);bc.disabled=false;bc.textContent='✔ Comprobar'}else bc.textContent='⏳ Espera '+t+' s'},1000)}
+  res()}}
+A.forEach(build);
+/* ---- Actividad 7: escribir sin pegar ---- */
+const tx=$('#txt'),wc=()=>(tx.value.trim().match(/\S+/g)||[]).length;let prev='';
+const aviso=m=>{$('#warn').textContent=m;setTimeout(()=>{if($('#warn').textContent==m)$('#warn').textContent=''},3500)};
+['paste','drop','dragover'].forEach(ev=>tx.addEventListener(ev,e=>{e.preventDefault();aviso('✋ Aquí no se puede pegar: escribe con tus palabras.')}));
+tx.addEventListener('contextmenu',e=>e.preventDefault());
+tx.addEventListener('beforeinput',e=>{if(/insertFromPaste|insertFromDrop|insertReplacementText/.test(e.inputType)&&e.inputType!='insertReplacementText'){e.preventDefault();aviso('✋ Aquí no se puede pegar: escribe con tus palabras.')}});
+tx.addEventListener('input',()=>{if(tx.value.length-prev.length>25){tx.value=prev;aviso('✋ Escribe letra a letra, sin pegar texto.')}prev=tx.value;const n=wc();$('#cnt').textContent=n+' palabras · mínimo '+MINP;$('#cnt').style.color=n>=MINP?'var(--ok)':'#556';res()});
+$('#tok').onclick=()=>{const n=wc();if(n<MINP){$('#tfb').style.color='var(--ko)';$('#tfb').textContent='⚠️ Te faltan '+(MINP-n)+' palabras.';return}
+ $('#tfb').style.color='var(--ok)';$('#tfb').innerHTML='✅ Respuesta guardada. Aparecerá en el PDF. <button class="b nx">Ver resultado ▶</button>';$('#tfb .nx').onclick=()=>go(secs.length-1);$('#nv').children[A.length].classList.add('dn');res()};
+/* ---- Navegación ---- */
+const secs=[...A.map(a=>[a.id,(A.indexOf(a)+1)+'. '+a.t]),['s7','7. Mis 3 R'],['res','📄 Resultado']];
+$('#nv').innerHTML=secs.map(s=>'<button>'+s[1]+'</button>').join('')+'<a href="4-taller-reciclaje.html#tareas">📘 Apuntes</a><a href="index.html">🏠 Inicio</a>';
+function go(i){$$('main>section').forEach((s,k)=>s.classList.toggle('on',k==i));$$('#nv button').forEach((b,k)=>b.classList.toggle('on',k==i));if(i==secs.length-1)res();window.scrollTo({top:0,behavior:'smooth'})}
+$$('#nv button').forEach((b,i)=>b.onclick=()=>go(i));go(0);
+/* ---- Resultado ---- */
+function res(){let tot=0;$('#rt').innerHTML='<tr><th>Actividad</th><th>Aciertos</th><th>Intentos</th></tr>'+A.map(a=>{const s=ST[a.id];const n=a.tipo=='fill'?a.h.length:a.it.length;const ok=s?s[0]:0;tot+=ok/n;return '<tr><td>'+$('#'+a.id+' h2').textContent+'</td><td>'+(s?ok+' / '+n:'sin hacer')+'</td><td>'+(s?s[2]:0)+' de '+INTENTOS+'</td></tr>'}).join('');
+ const nota=Math.round(tot/A.length*100)/10;$('#rnota').textContent=String(nota).replace('.',',');$('#rbar').style.width=nota*10+'%';
+ $('#rtxt').textContent=tx.value.trim()?tx.value.trim()+'\n\n('+wc()+' palabras)':'— sin responder —';
+ $('#rn').textContent=$('#nom').value||'—';$('#rg').textContent=$('#gru').value||'—';$('#rf').textContent=new Date().toLocaleDateString('es-ES')}
+['nom','gru'].forEach(i=>$('#'+i).oninput=res);res();
+</script><script>
+window.L1A={
+en:{
+s1:{tip:'Choose the correct answer and press <b>Comprobar</b> (check). You only have <b>2 tries</b>.',it:[
+ ['What is the bench vice (tornillo de banco) for?',['to hold the piece while we work','to cut wood','to measure']],
+ ['What moves the movable jaw?',['the screw (husillo), when you turn the handle','the anvil','the base']],
+ ['Shavings (virutas) on the table…',['are cleaned with a brush','are blown away','are left on the table']],
+ ['Which R is the best for the planet?',['reduce','recycle','throw away']],
+ ['Batteries (pilas) go to…',['the recycling point (punto limpio)','the yellow bin','the grey bin']],
+ ['In the bay of Portmán…',['mining waste was poured for more than 30 years','a marina was built','plastics were made']]]},
+s2:{tip:'Put the workshop steps in order: measure, mark, hold, cut, file and sand, join. Use ▲ ▼.',it:['Measure','Mark','Hold','Cut','File and sand','Join']},
+s3:{tip:'Choose the tool for each job.',op:['handsaw','hacksaw','fretsaw','tin snips','hot wire','drill','file','bench vice','tape measure'],it:['Cut a wooden board','Cut a metal tube','Cut curves in thin wood','Cut an aluminium sheet','Cut polystyrene','Make a hole','Remove burrs from metal','Hold the piece','Measure a board']},
+s4:{tip:'Safe (seguro) or dangerous (peligroso)? Tap an action, then the box.',w:{'Sujetar la pieza antes de cortar':'hold the piece before cutting','Ponerse gafas para limar':'wear goggles to file','Tener la mesa ordenada':'keep the table tidy','Desenchufar la pistola al terminar':'unplug the glue gun when you finish','Avisar si una herramienta está rota':'tell the teacher if a tool is broken','Soplar las virutas':'blow the shavings','Cortar hacia la mano':'cut towards your hand','Correr por el taller':'run in the workshop','Usar una herramienta rota':'use a broken tool','Dejar el cúter abierto en la mesa':'leave the cutter open on the table'}},
+s5:{tip:'Which bin? Yellow: plastic, cans, cartons. Blue: paper. Green: glass. Brown: food. Grey: the rest. Punto limpio: batteries, bulbs, oil.',w:{'Lata':'can','Brik':'carton','Bolsa de plástico':'plastic bag','Revista':'magazine','Caja de cereales':'cereal box','Tarro de mermelada':'jam jar','Botella de vidrio':'glass bottle','Cáscara de huevo':'eggshell','Restos de fruta':'fruit scraps','Colilla':'cigarette end','Pañal':'nappy','Pila':'battery','Bombilla de bajo consumo':'energy-saving bulb','Aceite usado':'used oil'}},
+s6:{tip:'Choose the missing word for each gap.',txt:'Before cutting you have to ___ the piece with the bench vice. To cut wood we use the ___ and to cut metal, the ___. Shavings are not ___. The 3 R rule is reduce, ___ and recycle. Paper goes in the ___ bin. In the Sierra Minera, the waste has ___ metals.',h:[{'sujetar':'hold','pintar':'paint','mojar':'wet'},{'serrucho':'handsaw','martillo':'hammer','flexómetro':'tape measure'},{'sierra de arco':'hacksaw','lija':'sandpaper','escuadra':'set square'},{'soplan':'blown','barren':'swept','recogen':'picked up'},{'reutilizar':'reuse','romper':'break','quemar':'burn'},{'azul':'blue','verde':'green','amarillo':'yellow'},{'pesados':'heavy','ligeros':'light','preciosos':'precious'}]},
+s7:'Think about your home or school and write: 1. An idea to reduce waste. 2. An idea to reuse an object. 3. What you already recycle and in which bin. 4. Why is it important? Remember the Sierra Minera. You can write in Spanish or English. You <b>cannot paste</b> text.',
+res:'Write your <b>name</b> and <b>group</b> at the top. Press <b>Descargar PDF</b>, choose <b>Save as PDF</b> and hand it in on <b>Classroom</b>.'},
+ar:{
+s1:{tip:'اختر الجواب الصحيح واضغط <b>Comprobar</b> (تحقّق). لديك <b>محاولتان</b> فقط.',it:[
+ ['ما فائدة الملزمة (tornillo de banco)؟',['تثبيت القطعة أثناء العمل','قطع الخشب','القياس']],
+ ['ما الذي يحرّك الفكّ المتحرّك؟',['اللولب (husillo) عند إدارة الذراع','السندان','القاعدة']],
+ ['النشارة (virutas) على الطاولة…',['تُنظَّف بفرشاة','يُنفخ عليها','تُترك على الطاولة']],
+ ['ما أفضل R للكوكب؟',['التقليل','إعادة التدوير','الرمي']],
+ ['البطاريات تُؤخذ إلى…',['نقطة التجميع (punto limpio)','الحاوية الصفراء','الحاوية الرمادية']],
+ ['في خليج بورتمان…',['أُلقيت نفايات المناجم لأكثر من 30 سنة','بُني ميناء','صُنع البلاستيك']]]},
+s2:{tip:'رتّب خطوات الورشة: القياس، التعليم، التثبيت، القطع، البرد والصنفرة، الوصل. استعمل ▲ ▼.',it:['القياس','التعليم','التثبيت','القطع','البرد والصنفرة','الوصل']},
+s3:{tip:'اختر الأداة لكل عمل.',op:['منشار يدوي','منشار معادن','منشار أركيت','مقصّ صفائح','سلك ساخن','مثقاب','مبرد','ملزمة','متر قياس'],it:['قطع لوح خشب','قطع أنبوب معدني','قطع منحنيات في خشب رقيق','قطع صفيحة ألمنيوم','قطع البوليستيرين','عمل ثقب','إزالة الحواف من المعدن','تثبيت القطعة','قياس لوح']},
+s4:{tip:'آمن (seguro) أم خطير (peligroso)؟ اضغط على فعل ثم على الصندوق.',w:{'Sujetar la pieza antes de cortar':'تثبيت القطعة قبل القطع','Ponerse gafas para limar':'لبس النظارات للبرد','Tener la mesa ordenada':'طاولة مرتّبة','Desenchufar la pistola al terminar':'فصل مسدس الغراء بعد الانتهاء','Avisar si una herramienta está rota':'إخبار الأستاذ إذا انكسرت أداة','Soplar las virutas':'النفخ على النشارة','Cortar hacia la mano':'القطع باتجاه اليد','Correr por el taller':'الجري في الورشة','Usar una herramienta rota':'استعمال أداة مكسورة','Dejar el cúter abierto en la mesa':'ترك القاطع مفتوحًا على الطاولة'}},
+s5:{tip:'أيّ حاوية؟ الأصفر: البلاستيك والعلب. الأزرق: الورق. الأخضر: الزجاج. البنّي: الطعام. الرمادي: الباقي. نقطة التجميع: البطاريات والمصابيح والزيت.',w:{'Lata':'علبة معدنية','Brik':'علبة كرتون للعصير','Bolsa de plástico':'كيس بلاستيك','Revista':'مجلة','Caja de cereales':'علبة حبوب','Tarro de mermelada':'برطمان مربّى','Botella de vidrio':'قارورة زجاج','Cáscara de huevo':'قشر بيض','Restos de fruta':'بقايا فواكه','Colilla':'عقب سيجارة','Pañal':'حفاض','Pila':'بطارية','Bombilla de bajo consumo':'مصباح موفّر','Aceite usado':'زيت مستعمل'}},
+s6:{tip:'اختر الكلمة الناقصة لكل فراغ.',txt:'قبل القطع يجب ___ القطعة بالملزمة. لقطع الخشب نستعمل ___ ولقطع المعدن ___. النشارة لا ___. قاعدة 3 R هي التقليل و___ وإعادة التدوير. الورق يذهب إلى الحاوية ___. في سلسلة المناجم، النفايات فيها معادن ___.',h:[{'sujetar':'تثبيت','pintar':'طلاء','mojar':'تبليل'},{'serrucho':'المنشار اليدوي','martillo':'المطرقة','flexómetro':'متر القياس'},{'sierra de arco':'منشار المعادن','lija':'ورق الصنفرة','escuadra':'الكوس'},{'soplan':'يُنفخ عليها','barren':'تُكنس','recogen':'تُجمع'},{'reutilizar':'إعادة الاستعمال','romper':'الكسر','quemar':'الحرق'},{'azul':'الزرقاء','verde':'الخضراء','amarillo':'الصفراء'},{'pesados':'ثقيلة','ligeros':'خفيفة','preciosos':'ثمينة'}]},
+s7:'فكّر في بيتك أو مدرستك واكتب: 1. فكرة للتقليل من النفايات. 2. فكرة لإعادة استعمال شيء. 3. ماذا تدوّر الآن وفي أيّ حاوية. 4. لماذا هذا مهم؟ تذكّر سلسلة المناجم. يمكنك الكتابة بالإسبانية أو بالعربية. <b>لا يمكن لصق</b> نص.',
+res:'اكتب <b>اسمك</b> و<b>صفّك</b> في الأعلى. اضغط <b>Descargar PDF</b>، اختر <b>حفظ بصيغة PDF</b> وسلّمه في <b>Classroom</b>.'}};
+
+window.onLang=function(l){if(typeof A==='undefined')return;A.forEach(a=>supA(a,document.querySelector('#'+a.id+' .q')));['s7','res'].forEach(id=>{const r=document.getElementById(id);if(l!='es'&&L1A[l]&&L1A[l][id])r.querySelector('h2').after(l1box(l,'<span class="l1t">'+L1TIT[l]+'</span>'+L1A[l][id]))})};
+/* ===== Apoyo en otros idiomas (inglés / árabe). El español siempre se mantiene visible. ===== */
+(function(){
+const TIT={en:'🇬🇧 Help in English',ar:'🌍 مساعدة بالعربية'};
+let cur='es';try{cur=localStorage.getItem('mec-lang')||'es'}catch(e){}
+const hd=document.querySelector('header');
+const bar=document.createElement('div');bar.className='lang noprint';bar.setAttribute('aria-label','Idioma / Language / اللغة');
+bar.innerHTML='<button data-l="es" title="Español">ES</button><button data-l="en" title="English">EN</button><button data-l="ar" title="العربية">ع</button>';
+hd.appendChild(bar);
+const box=(l,html,extra)=>{const d=document.createElement('div');d.className='l1'+(extra?' '+extra:'');if(l=='ar')d.dir='rtl';d.innerHTML=html;return d};
+window.LANG=()=>cur;
+window.l1box=box;window.L1TIT=TIT;
+function apply(l){cur=l;try{localStorage.setItem('mec-lang',l)}catch(e){}
+ bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+ document.querySelectorAll('.l1,.l1o').forEach(e=>e.remove());
+ document.querySelectorAll('option[data-t]').forEach(o=>o.textContent=o.dataset.t);
+ if(l=='es'){if(window.onLang)window.onLang(l);return}
+ const L=(window.L1||{})[l];
+ if(L)for(const id in L){const s=document.getElementById(id);if(!s)continue;const h=s.querySelector('h2');const d=box(l,'<span class="l1t">'+TIT[l]+'</span>'+L[id]);h?h.after(d):s.prepend(d)}
+ if(window.onLang)window.onLang(l)}
+bar.querySelectorAll('button').forEach(b=>b.onclick=()=>apply(b.dataset.l));
+window.applyLang=apply;
+apply(cur);
+})();
+/* Actividades: apoyo dentro de cada pregunta */
+function supA(a,Q){const l=window.LANG?LANG():'es';if(l=='es'||!window.L1A||!L1A[l])return;const T=L1A[l][a.id];if(!T)return;
+ const sec=document.getElementById(a.id);if(T.tip&&!sec.querySelector(':scope>.l1')){sec.querySelector('h2').after(l1box(l,'<span class="l1t">'+L1TIT[l]+'</span>'+T.tip))}
+ if(a.tipo=='mc'){Q.querySelectorAll('.act').forEach((c,i)=>{const t=T.it[i];if(!t)return;c.querySelector('h4').after(l1box(l,t[0]));c.querySelectorAll('label').forEach(lb=>{const k=+lb.querySelector('input').value;if(t[1][k].trim()===lb.textContent.trim())return;const sp=document.createElement('span');sp.className='l1o';sp.style.marginLeft='14px';sp.style.display='inline-block';if(l=='ar')sp.dir='rtl';sp.textContent=t[1][k];lb.appendChild(sp)})})}
+ if(a.tipo=='sel'){Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i;const sp=s.closest('.row').querySelector('span');if(T.it[i])sp.appendChild(l1box(l,T.it[i]));s.querySelectorAll('option').forEach((o,k)=>{if(!k)return;o.dataset.t=o.dataset.t||o.textContent;o.textContent=o.dataset.t+' · '+T.op[k-1]})})}
+ if(a.tipo=='caja'){Q.querySelectorAll('.tg').forEach(t=>{const w=T.w&&T.w[t.firstChild.textContent.trim()];if(w&&w!==t.firstChild.textContent.trim()){const s=document.createElement('small');s.className='l1o';s.textContent=' · '+w;t.appendChild(s)}})}
+ if(a.tipo=='orden'){Q.querySelectorAll('.ord li').forEach(li=>{const t=T.it[+li.dataset.i];if(t){const s=document.createElement('span');s.className='l1o';s.style.display='block';if(l=='ar')s.dir='rtl';s.textContent=t;li.querySelector('.tx').appendChild(s)}})}
+ if(a.tipo=='fill'){const c=Q.querySelector('.fill');c.after(l1box(l,T.txt));Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i;s.querySelectorAll('option').forEach(o=>{if(!o.value)return;o.dataset.t=o.dataset.t||o.textContent;const tr=(T.h&&T.h[i]&&T.h[i][o.dataset.t]);if(tr)o.textContent=o.dataset.t+' · '+tr})})}}
+</script>
+</body></html>

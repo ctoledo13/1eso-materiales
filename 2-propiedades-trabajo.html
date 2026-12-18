@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trabajo en Hojas de cálculo · Investigo 5 objetos · 1º ESO</title><style>
+:root{--c:#0c8599;--c2:#0b7285;--cl:#e3fafc;--bg:#f3fbfc;--ok:#2f9e44;--ko:#c92a2a;--hl:#1971c2;--docs:#1a73e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#1d2733;line-height:1.55;font-size:17px}
+header{background:var(--c);color:#fff;padding:16px 20px;position:relative}header h1{margin:0;font-size:1.6rem}
+.eb{margin:0 0 4px;font-size:.95rem;opacity:.92;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#fff;box-shadow:0 1px 4px #0002}
+nav a{border:2px solid #868e96;color:#495057;border-radius:20px;padding:6px 13px;font-weight:700;text-decoration:none;font-size:.92rem;background:#fff}
+main{max-width:900px;margin:0 auto;padding:14px}
+h2{color:var(--c);margin:6px 0 6px;font-size:1.3rem}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 5px #0001}
+.tip{border-left:6px solid #f59f00;background:#fff9db}.key{border-left:6px solid var(--c);background:var(--cl)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #b7e4ea;padding:7px;text-align:left;vertical-align:top}th{background:var(--cl)}
+a.b{background:var(--c);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer;margin:6px 6px 0 0;text-decoration:none;display:inline-block}
+a.g{background:#868e96}a.dk{background:var(--docs)}
+footer{text-align:center;font-size:.8rem;color:#667;padding:18px}
+/* Maqueta de Google Docs */
+.gd{display:grid;grid-template-columns:200px 1fr;gap:0;background:#f8f9fa;border:1px solid #dadce0;border-radius:10px;overflow:hidden}
+@media(max-width:640px){.gd{grid-template-columns:1fr}}
+.gd .ol{background:#fff;border-right:1px solid #dadce0;padding:10px;font-size:.85rem}
+.gd .ol b{display:block;color:#5f6368;font-size:.78rem;margin-bottom:6px}
+.gd .ol div{padding:2px 0;color:#1a73e8}.gd .ol .h1{padding-left:8px}.gd .ol .h2{padding-left:20px;color:#3c4043}
+.gd .pg{background:#fff;margin:12px;padding:16px 20px;box-shadow:0 1px 3px #0003;font-family:Arial,sans-serif;font-size:.85rem}
+.gd .t{font-size:1.6rem;margin:0}.gd .st{color:#666;font-size:1rem;margin:0 0 8px}.gd .e1{font-size:1.15rem;margin:10px 0 2px}.gd .e2{font-size:.98rem;color:#434343;margin:6px 0 2px;font-weight:700}
+.gd .ft{display:inline-block;background:#eef2f7;border-radius:4px;font-size:1.8rem;padding:4px 18px;margin:2px 0}
+.gd .lb{font-size:.72rem;font-family:system-ui,sans-serif;font-weight:700;color:#fff;background:#1a73e8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.estilos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.estilos span{background:#fff;border:2px solid #dadce0;border-radius:8px;padding:4px 10px}
+.pasos{list-style:none;padding:0;margin:6px 0;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:8px 6px 8px 42px;border-bottom:1px dashed #e9ecef}
+.pasos li::before{content:counter(p);position:absolute;left:4px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--docs);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.pasos label{display:flex;gap:8px;cursor:pointer}.pasos input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
+.pasos input:checked+span{color:#868e96;text-decoration:line-through}
+.bar{height:12px;background:#dee2e6;border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.lang{display:flex;gap:4px;position:absolute;top:12px;right:14px}
+.lang button{background:transparent;border:2px solid #fff;color:#fff;border-radius:14px;padding:3px 10px;font-weight:800;cursor:pointer;font-size:.9rem;font-family:inherit}
+.lang button.on{background:#fff;color:var(--c)}
+.l1{background:#e7f5ff;border-left:5px solid #1971c2;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.95rem;color:#1d3557;font-weight:400}
+.l1[dir=rtl]{border-left:0;border-right:5px solid #1971c2;text-align:right;font-family:'Noto Naskh Arabic','Geeza Pro',Tahoma,Arial,sans-serif;font-size:1.05rem;line-height:1.8}
+.l1 ol{margin:4px 0;padding-inline-start:22px}.l1t{display:block;font-weight:800;font-size:.8rem;margin-bottom:2px;color:#1971c2}
+@media(max-width:640px){.lang{position:static;margin-top:8px}}
+@media print{.lang,nav{display:none!important}}
+
+/* Maqueta de Google Sheets */
+.gs{border:1px solid #dadce0;border-radius:10px;overflow:auto;background:#fff}
+.gs table{border-collapse:collapse;font-family:Arial,sans-serif;font-size:.82rem;min-width:640px}
+.gs th,.gs td{border:1px solid #e2e3e3;padding:4px 6px;white-space:nowrap}
+.gs .ch{background:#f8f9fa;color:#5f6368;text-align:center;font-weight:400;font-size:.75rem}
+.gs .hd td{background:#0c8599;color:#fff;font-weight:700}
+.gs .si,.gs .no{display:inline-block;border-radius:10px;padding:0 8px;font-weight:700}
+.gs .si{background:#d4edbc;color:#11734b}.gs .no{background:#ffcfc9;color:#b10202}
+.gs .dd::after{content:" ▾";color:#5f6368;font-size:.7rem}
+.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:700px){.pr{grid-template-columns:repeat(2,1fr)}}
+.pr div{background:#fff;border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center;font-size:.9rem}.pr div>b:first-of-type{display:block;color:var(--c)}.pr .e{font-size:1.8rem;display:block}
+.cel{display:inline-block;border:2px solid #1a73e8;background:#fff3bf;padding:0 8px;border-radius:3px;font-family:Arial,sans-serif}
+.obj{display:flex;flex-wrap:wrap;gap:6px}.obj span{background:#fff;border:2px solid #dee2e6;border-radius:16px;padding:3px 10px;font-weight:600}
+.gs .yl{background:#fff3bf}.gs .ex td{color:#868e96;font-style:italic;background:#f1f3f5}
+.seg{border-left:6px solid #c92a2a;background:#fff5f5}
+</style></head><body>
+<header><p class="eb">Tecnología y Digitalización · 1º ESO · Materiales de uso técnico · Parte 2 de 4</p><h1>🛠️ Trabajo en Hojas de cálculo: investigo 5 objetos</h1></header>
+<nav><a href="2-propiedades.html#tareas">📘 Apuntes</a><a href="index.html">🏠 Inicio</a></nav>
+<main>
+<section id="obj" class="card key"><h2>🎯 ¿Qué tienes que hacer?</h2>Vas a ser <b>investigador de materiales</b>. Elige <b>5 objetos tuyos</b>, hazles <b>5 pruebas</b> y apunta los resultados en la <b>plantilla de Hojas de cálculo</b> que tienes en Classroom. La tabla ya está hecha: tú solo <b>eliges</b> y <b>escribes</b>.</section>
+
+<section id="elige" class="card"><h2>🎒 1. Elige 5 objetos de materiales distintos</h2>
+<p style="margin-top:0">Búscalos en tu <b>estuche</b>, tu <b>mochila</b> o en <b>casa</b>. Intenta que <b>no</b> sean todos del mismo material. Por ejemplo:</p>
+<div class="obj"><span>✏️ Lápiz</span><span>🧽 Goma de borrar</span><span>📏 Regla de plástico</span><span>📎 Clip</span><span>🪙 Moneda</span><span>🔑 Llave</span><span>👝 Estuche de tela</span><span>📒 Cartulina</span><span>🥤 Botella</span><span>🍾 Tapón de corcho</span></div></section>
+
+<section id="pru" class="card"><h2>🧪 2. Haz las 5 pruebas a cada objeto</h2>
+<div class="pr"><div><span class="e">🖐️</span><b>Tocar</b>¿Lo notas <b>frío</b>?</div><div><span class="e">🪢</span><b>Doblar un poco</b>¿Vuelve, se queda doblado o no se dobla?</div><div><span class="e">📎</span><b>Rayar</b>Con la punta de un clip: ¿se raya?</div><div><span class="e">💧</span><b>Mojar</b>Una gota de agua: ¿la absorbe?</div><div><span class="e">⚡</span><b>Electricidad</b>¿Conduce? Compruébalo en el <b>simulador</b>.</div></div>
+<p style="margin-bottom:0">⚡ La electricidad <b>no</b> se prueba en casa: busca el material de tu objeto en el <a href="2-propiedades.html#elec"><b>simulador del circuito</b></a> de los apuntes.</p></section>
+
+<section id="seg" class="card seg"><h2 style="color:#c92a2a">⚠️ Con cuidado</h2><ul style="margin:4px 0"><li>Dobla <b>solo un poco</b>. Si el objeto se puede <b>romper</b> (vidrio, cerámica, un lápiz…), <b>no lo dobles</b>: elige «No se dobla».</li><li>Raya en un sitio que <b>no se vea</b> y sin estropear nada. Nada de enchufes ni pilas.</li><li>Una sola <b>gota</b> de agua, y nunca en aparatos electrónicos.</li></ul></section>
+
+<section id="hoja" class="card"><h2>📊 3. Apunta los resultados en la plantilla</h2>
+<p style="margin-top:0">Abre la tarea en <b>Classroom</b>: dentro está <b>tu copia</b> de la plantilla «Laboratorio de materiales». Así se usa:</p>
+<div class="fg" style="margin-bottom:8px"><div class="card" style="margin:0"><b>🟨 Las casillas amarillas</b><br>Cada cuadrito se llama <b>celda</b>. Haz <b>clic</b> en una celda amarilla, <b>escribe</b> y pulsa <b>Intro</b>.</div>
+<div class="card" style="margin:0"><b>▾ Los desplegables</b><br>Haz clic en la celda y luego en la <b>flechita ▾</b>. Elige la respuesta de la lista. Se colorea sola: <span class="si" style="background:#d4edbc;color:#11734b;border-radius:8px;padding:0 6px;font-weight:700">Sí</span> <span style="background:#ffcfc9;color:#b10202;border-radius:8px;padding:0 6px;font-weight:700">No</span></div></div>
+<div class="gs"><table><tr><th class="ch"></th><th class="ch">A</th><th class="ch">B</th><th class="ch">C</th><th class="ch">D</th><th class="ch">E</th><th class="ch">F</th><th class="ch">G</th></tr>
+<tr class="hd"><td class="ch" style="background:#f8f9fa;color:#5f6368">5</td><td>Objeto</td><td>Material</td><td>🖐️ ¿Frío?</td><td>🪢 Si lo doblas…</td><td>📎 ¿Se raya?</td><td>💧 ¿Absorbe agua?</td><td>⚡ ¿Conduce?</td></tr>
+<tr class="ex"><td class="ch">6</td><td>Ejemplo: cuchara</td><td>Metal</td><td>Sí</td><td>No se dobla</td><td>No</td><td>No</td><td>Sí</td></tr>
+<tr><td class="ch">7</td><td class="yl">Regla</td><td class="yl"><span class="dd">Plástico</span></td><td class="yl"><span class="no dd">No</span></td><td class="yl"><span class="dd">Vuelve a su forma</span></td><td class="yl"><span class="si dd">Sí</span></td><td class="yl"><span class="no dd">No</span></td><td class="yl"><span class="no dd">No</span></td></tr>
+<tr><td class="ch">8</td><td class="yl">Lápiz</td><td class="yl"><span class="dd">Madera</span></td><td class="yl"><span class="no dd">No</span></td><td class="yl"><span class="dd">No se dobla</span></td><td class="yl"><span class="si dd">Sí</span></td><td class="yl"><span class="si dd">Sí</span></td><td class="yl"><span class="no dd">No</span></td></tr>
+<tr><td class="ch">9</td><td class="yl">…</td><td class="yl"></td><td class="yl"></td><td class="yl"></td><td class="yl"></td><td class="yl"></td><td class="yl"></td></tr></table></div>
+<p style="text-align:center;font-size:.88rem;margin:6px 0 0">Así irá quedando tu tabla. Debajo tienes 3 preguntas de <b>conclusiones</b>.</p></section>
+
+<section id="pasos" class="card"><h2>✅ Paso a paso</h2><p style="margin:0">Marca cada paso cuando lo termines.</p>
+<ol class="pasos">
+<li><label><input type="checkbox"><span>Elige tus <b>5 objetos</b> y ponlos encima de la mesa.</span></label></li>
+<li><label><input type="checkbox"><span>Abre la tarea de <b>Classroom</b> y entra en tu copia de la plantilla. Escribe tu <b>nombre</b> y tu <b>grupo</b> arriba.</span></label></li>
+<li><label><input type="checkbox"><span>Escribe el <b>nombre de cada objeto</b> en la columna <b>A</b> (una fila para cada uno).</span></label></li>
+<li><label><input type="checkbox"><span>Elige su <b>material</b> en el desplegable de la columna <b>B</b>.</span></label></li>
+<li><label><input type="checkbox"><span>Haz las pruebas de <b>tocar</b>, <b>doblar</b>, <b>rayar</b> y <b>mojar</b>, y elige la respuesta en cada desplegable.</span></label></li>
+<li><label><input type="checkbox"><span>Para la <b>electricidad</b>, mira el <a href="2-propiedades.html#elec">simulador del circuito</a> y elige Sí o No.</span></label></li>
+<li><label><input type="checkbox"><span>Responde las <b>3 preguntas de conclusiones</b> en las casillas amarillas de abajo.</span></label></li>
+<li><label><input type="checkbox"><span>Pulsa <b>Entregar</b> en Classroom. ¡No hace falta descargar nada: se guarda solo!</span></label></li></ol>
+<div class="bar"><i id="pb"></i></div>
+<p style="margin-bottom:0">⭐ <b>Extra:</b> añade una <b>foto</b> de tus objetos debajo de la tabla (<b>Insertar ➜ Imagen</b>).</p>
+<a class="b" href="2-propiedades.html#elec">⚡ Simulador del circuito</a></section>
+<p><a class="b g" href="2-propiedades.html#tareas">📘 Volver a los apuntes</a></p>
+</main><footer>Carlos Alberto Toledo · 2026</footer>
+<script>
+const ck=[...document.querySelectorAll('.pasos input')];ck.forEach(c=>c.onchange=()=>{document.getElementById('pb').style.width=(ck.filter(x=>x.checked).length/ck.length*100)+'%'});
+window.L1={
+en:{obj:'You are a <b>materials researcher</b>. Choose <b>5 of your own objects</b>, do <b>5 tests</b> and write the results in the <b>spreadsheet template</b> on Classroom. The table is already made: you only choose and write.',
+elige:'Choose 5 objects made of different materials, from your pencil case, bag or home: pencil, rubber, ruler, paper clip, coin, key, bottle, cork…',
+pru:'The 5 tests: touch (does it feel cold?), bend a little (does it go back, stay bent or not bend?), scratch with a paper clip, one drop of water (does it absorb it?), electricity (check it in the circuit simulator in the notes).',
+seg:'Be careful: bend only a little and do not bend things that can break. Scratch where it cannot be seen. Only one drop of water, never on electronic devices. No plugs or batteries.',
+hoja:'Open your copy of the template in Classroom. Each little box is a <b>cell (celda)</b>: click a yellow cell, type and press Enter. In cells with an arrow ▾, click the arrow and choose an answer from the list (dropdown).',
+pasos:'<ol><li>Choose your 5 objects.</li><li>Open your copy of the template in Classroom and write your name and group.</li><li>Write each object in column A.</li><li>Choose its material in column B.</li><li>Do the tests and choose the answers.</li><li>For electricity, use the circuit simulator.</li><li>Answer the 3 conclusion questions.</li><li>Press Entregar (hand in) on Classroom.</li></ol>'},
+ar:{obj:'أنت <b>باحث في المواد</b>. اختر <b>5 أشياء من أغراضك</b>، وقم بـ<b>5 تجارب</b>، واكتب النتائج في <b>قالب جدول البيانات</b> الموجود في Classroom. الجدول جاهز: أنت فقط تختار وتكتب.',
+elige:'اختر 5 أشياء من مواد مختلفة، من مقلمتك أو حقيبتك أو بيتك: قلم رصاص، ممحاة، مسطرة، مشبك ورق، قطعة نقود، مفتاح، قارورة، سدادة فلّين…',
+pru:'التجارب الخمس: اللمس (هل هو بارد؟)، الثني قليلًا (هل يعود، يبقى مثنيًا أم لا ينثني؟)، الخدش بمشبك ورق، قطرة ماء (هل يمتصّها؟)، الكهرباء (تحقّق منها في محاكي الدارة في الدروس).',
+seg:'انتبه: اثنِ قليلًا فقط ولا تثنِ الأشياء التي قد تنكسر. اخدش في مكان لا يُرى. قطرة ماء واحدة فقط، وأبدًا على الأجهزة الإلكترونية. لا مقابس ولا بطاريات.',
+hoja:'افتح نسختك من القالب في Classroom. كل مربّع صغير اسمه <b>خلية (celda)</b>: اضغط على خلية صفراء، اكتب واضغط Intro. في الخلايا التي فيها سهم ▾، اضغط على السهم واختر جوابًا من القائمة.',
+pasos:'<ol><li>اختر أشياءك الخمسة.</li><li>افتح نسختك من القالب في Classroom واكتب اسمك وصفّك.</li><li>اكتب كل شيء في العمود A.</li><li>اختر مادته في العمود B.</li><li>قم بالتجارب واختر الأجوبة.</li><li>للكهرباء، استعمل محاكي الدارة.</li><li>أجب عن أسئلة الاستنتاجات الثلاثة.</li><li>اضغط Entregar (تسليم) في Classroom.</li></ol>'}};
+(function(){const TIT={en:'🇬🇧 Help in English',ar:'🌍 مساعدة بالعربية'};let cur='es';try{cur=localStorage.getItem('mec-lang')||'es'}catch(e){}
+const bar=document.createElement('div');bar.className='lang';bar.innerHTML='<button data-l="es">ES</button><button data-l="en">EN</button><button data-l="ar">ع</button>';document.querySelector('header').appendChild(bar);
+function apply(l){cur=l;try{localStorage.setItem('mec-lang',l)}catch(e){}bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));document.querySelectorAll('.l1').forEach(e=>e.remove());if(l=='es')return;
+ const L=window.L1[l];for(const id in L){const s=document.getElementById(id),d=document.createElement('div');d.className='l1';if(l=='ar')d.dir='rtl';d.innerHTML='<span class="l1t">'+TIT[l]+'</span>'+L[id];s.querySelector('h2').after(d)}}
+bar.querySelectorAll('button').forEach(b=>b.onclick=()=>apply(b.dataset.l));apply(cur)})();
+</script>
+</body></html>

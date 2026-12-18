@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Actividades · 1. De la naturaleza al producto · 1º ESO</title><style>
+:root{--c:#0c8599;--c2:#0b7285;--cl:#e3fafc;--bg:#f3fbfc;--ok:#2f9e44;--ko:#c92a2a;--hl:#1971c2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#1d2733;line-height:1.55;font-size:17px}
+header{background:var(--c);color:#fff;padding:16px 20px}header h1{margin:0;font-size:1.6rem}header p{margin:2px 0 10px;opacity:.9}
+.eb{margin:0 0 4px;font-size:.95rem;opacity:.92;font-weight:600}
+.who input{padding:8px;border-radius:8px;border:0;margin:2px 6px 2px 0;font-size:1rem;width:240px;max-width:100%}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px #0002}
+nav button{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:.95rem}
+nav button.on{background:var(--c);color:#fff}nav button.dn::after{content:" ✓"}
+nav a{border:2px solid #868e96;color:#495057;border-radius:20px;padding:6px 13px;font-weight:700;text-decoration:none;font-size:.92rem;background:#fff}
+main{max-width:900px;margin:0 auto;padding:14px}section{display:none}section.on{display:block}
+h2{color:var(--c);margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 5px #0001}
+.tip{border-left:6px solid #f59f00;background:#fff9db}.key{border-left:6px solid var(--c);background:var(--cl)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #b7e4ea;padding:7px;text-align:left;vertical-align:top}th{background:var(--cl)}
+.act h4{margin:0 0 4px}
+.act label{display:block;margin:4px 0;cursor:pointer}.act.ok{border:2px solid var(--ok)}.act.ko{border:2px solid var(--ko)}
+button.b,a.b{background:var(--c);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer;margin:6px 6px 0 0;text-decoration:none;display:inline-block}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button.g,a.g{background:#868e96}.fb{margin-top:6px;font-weight:600}
+select{padding:6px;border-radius:6px;border:1px solid #9aa5b1;font-size:1rem;max-width:100%;background:#fff}
+select.ok{border:2px solid var(--ok);background:#ebfbee}select.ko{border:2px solid var(--ko);background:#fff5f5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0}.it{justify-content:space-between;border-bottom:1px dashed #e9ecef;padding:4px 0}
+.bar{height:12px;background:#dee2e6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.fill{line-height:2.4}.big{font-size:2.2rem;font-weight:800;color:var(--c)}
+footer{text-align:center;font-size:.8rem;color:#667;padding:18px}
+.int{display:inline-block;font-size:.85rem;font-weight:700;color:#495057;background:#f1f3f5;border-radius:10px;padding:2px 10px;margin-left:6px}
+.locked select,.locked input,.locked .tg,.locked .mv{pointer-events:none}
+/* Cajas (clasificar) */
+.bank{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:8px;border-radius:10px;background:var(--cl)}
+.tg{display:inline-block;background:#fff;border:2px solid var(--c);color:#1d2733;border-radius:16px;padding:3px 10px;font-weight:700;cursor:pointer;user-select:none;font-size:.92rem;margin:2px}
+.tg.sel{background:var(--c);color:#fff;box-shadow:0 0 0 3px #99e9f2}.tg.ok{border-color:var(--ok);background:#ebfbee}.tg.ko{border-color:var(--ko);background:#fff5f5}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}@media(max-width:620px){.boxes{grid-template-columns:repeat(2,1fr)}}
+.box{border:2px solid var(--x);border-radius:12px;padding:6px;text-align:center;cursor:pointer;min-height:110px;background:#fff}
+.box>b{color:var(--x)}.drop{min-height:56px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;margin-top:4px}
+/* Ordenar */
+.ord{list-style:none;margin:0;padding:0}.ord li{display:flex;align-items:center;gap:8px;border:2px solid #dee2e6;border-radius:10px;padding:6px 8px;margin:5px 0;background:#fff;transition:transform .2s}
+.ord li .n{font-weight:800;color:var(--c);min-width:1.6em}.ord li .tx{flex:1}.ord li.ok{border-color:var(--ok);background:#ebfbee}.ord li.ko{border-color:var(--ko);background:#fff5f5}
+.mv{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:8px;width:36px;height:32px;font-size:1rem;cursor:pointer;font-weight:800}
+/* Escribe */
+textarea{width:100%;min-height:150px;padding:10px;border-radius:10px;border:2px solid #9aa5b1;font:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:var(--c)}.cnt{font-size:.9rem;color:#556}.warn{color:var(--ko);font-weight:700;min-height:1.4em}
+.resp{white-space:pre-wrap;border:1px solid #b7e4ea;border-radius:8px;padding:8px;background:#fff;min-height:60px}
+@media print{nav,header .who,section:not(#res),button,.noprint{display:none!important}section#res{display:block!important}body{background:#fff}}
+header{position:relative}
+.lang{display:flex;gap:4px;position:absolute;top:12px;right:14px}
+.lang button{background:transparent;border:2px solid #fff;color:#fff;border-radius:14px;padding:3px 10px;font-weight:800;cursor:pointer;font-size:.9rem;font-family:inherit}
+.lang button.on{background:#fff;color:var(--c)}
+.l1{background:#e7f5ff;border-left:5px solid #1971c2;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.95rem;color:#1d3557;font-weight:400}
+.l1[dir=rtl]{border-left:0;border-right:5px solid #1971c2;text-align:right;font-family:'Noto Naskh Arabic','Geeza Pro',Tahoma,Arial,sans-serif;font-size:1.05rem;line-height:1.8}
+.l1 ul,.l1 ol{margin:4px 0;padding-inline-start:22px}.l1t{display:block;font-weight:800;font-size:.8rem;margin-bottom:2px;color:#1971c2}
+.l1o{color:#1971c2;font-size:.9em}.row .l1{margin:4px 0 0;padding:4px 8px;font-size:.88rem}
+@media(max-width:640px){.lang{position:static;margin-top:8px}}
+@media print{.lang{display:none!important}}
+</style></head><body>
+<header><p class="eb">Tecnología y Digitalización · 1º ESO · Materiales de uso técnico · Parte 1 de 4</p><h1>🧩 Actividades: De la naturaleza al producto</h1>
+<div class="who"><input id="nom" placeholder="Nombre y apellidos"><input id="gru" placeholder="Grupo (ej.: 1º ESO B)"></div></header>
+<nav id="nv"></nav>
+<main>
+<section id="s1"><h2>1. Test: ¿lo has entendido?</h2><div class="card tip">Elige la respuesta correcta en cada pregunta y pulsa <b>Comprobar</b>. ⚠️ Solo tienes <b>2 intentos</b>: piensa antes de pulsar.</div><div class="q"></div></section>
+<section id="s2"><h2>2. ¿Animal, vegetal o mineral?</h2><div class="card tip">Indica el <b>origen</b> de cada <b>materia prima</b>. Truco: ¿sale de un <b>animal</b>, de una <b>planta</b> o de la <b>tierra</b>?</div><div class="q"></div></section>
+<section id="s3"><h2>3. ¿Materia prima, material o producto?</h2><div class="card tip"><b>Materia prima</b>: tal cual sale de la naturaleza. <b>Material</b>: ya transformado. <b>Producto</b>: el objeto terminado.</div><div class="q"></div></section>
+<section id="s4"><h2>4. 🗂️ Coloca cada material en su grupo</h2><div class="card tip">Toca una <b>etiqueta</b> y después toca la <b>caja</b> de su grupo. Para sacarla de una caja, tócala otra vez.</div><div class="q"></div></section>
+<section id="s5"><h2>5. 🧩 Puzle: el viaje de un jersey</h2><div class="card tip">Ordena los pasos con las flechas <b>▲</b> y <b>▼</b>, desde la <b>oveja</b> hasta el <b>jersey</b>.</div><div class="q"></div></section>
+<section id="s6"><h2>6. 🏆 Reto: completa el resumen</h2><div class="card tip">Elige la palabra que falta en cada hueco.</div><div class="q"></div></section>
+<section id="s7"><h2>7. ✍️ Explícalo con tus palabras</h2>
+<div class="card tip">Esta pregunta la corrige el <b>profesor</b>. Escribe <b>tú</b>: aquí <b>no se puede pegar</b> texto.</div>
+<div class="card"><h4 style="margin-top:0">Elige un <b>objeto de tu casa</b> (que no salga en los apuntes) y explica:</h4>
+<ol style="margin:4px 0 10px"><li>¿Qué <b>objeto</b> es y de qué <b>material</b> está hecho?</li><li>¿De qué <b>materia prima</b> sale ese material? ¿Es animal, vegetal o mineral?</li><li>¿Por qué crees que se fabrica con <b>ese</b> material y no con otro?</li></ol>
+<textarea id="txt" spellcheck="true" placeholder="Escribe aquí tu respuesta (mínimo 40 palabras)…"></textarea>
+<div class="row" style="justify-content:space-between"><span class="cnt" id="cnt">0 palabras · mínimo 40</span><span class="warn" id="warn" aria-live="polite"></span></div>
+<button class="b" id="tok">✔ Guardar respuesta</button><div class="fb" id="tfb"></div></div></section>
+<section id="res"><h2>📄 Resultado</h2>
+<div class="card"><p style="margin-top:0"><b>Alumno/a:</b> <span id="rn">—</span> &nbsp; <b>Grupo:</b> <span id="rg">—</span><br><b>Unidad:</b> Materiales de uso técnico · Parte 1 · Actividades &nbsp; <b>Fecha:</b> <span id="rf"></span></p>
+<table id="rt"></table><p>Nota de las actividades 1 a 6: <span class="big" id="rnota">0</span> / 10</p><div class="bar"><i id="rbar"></i></div>
+<h4>7. Explícalo con tus palabras <small style="font-weight:400">(lo corrige el profesor)</small></h4><div class="resp" id="rtxt">—</div></div>
+<div class="card key noprint"><b>Cómo entregar:</b><ol style="margin:6px 0"><li>Escribe tu <b>nombre</b> y tu <b>grupo</b> arriba.</li><li>Pulsa <b>Descargar PDF</b> y elige <b>Guardar como PDF</b>.</li><li>Sube el PDF a tu <b>Drive</b>, <b>adjúntalo</b> en la tarea de <b>Classroom</b> y pulsa <b>Entregar</b>.</li></ol>
+<button class="b" onclick="window.print()">📄 Descargar PDF</button><a class="b g" href="1-naturaleza-producto.html#tareas">📘 Volver a los apuntes</a></div></section>
+</main><footer>Carlos Alberto Toledo · 2026</footer>
+<script>
+const INTENTOS=2, ESPERA=10; /* intentos de «Comprobar» por actividad y segundos de espera entre ellos */
+const MINP=40; /* palabras mínimas de la actividad 7 */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+/* ---- Datos ---- */
+const A=[
+{id:'s1',t:'Test',tipo:'mc',it:[
+ ['Una <b>materia prima</b> es…',['una sustancia que se saca <b>directamente de la naturaleza</b>','un objeto fabricado en una fábrica','un tipo de plástico'],0],
+ ['Un <b>material</b> es…',['un objeto terminado','la materia prima <b>transformada</b> y lista para fabricar','una planta'],1],
+ ['Un <b>producto tecnológico</b> es…',['un objeto fabricado para <b>cubrir una necesidad</b>','una roca de una cantera','el petróleo'],0],
+ ['¿Cuál de estos <b>NO</b> es de origen <b>vegetal</b>?',['el corcho','la seda','el algodón'],1],
+ ['La mayoría de los <b>plásticos</b> se obtienen del…',['algodón','petróleo','mármol'],1],
+ ['Los <b>cerámicos</b> se fabrican con…',['arcilla cocida en un horno','lana de oveja','hierro fundido'],0]]},
+{id:'s2',t:'Origen',tipo:'sel',op:['Animal','Vegetal','Mineral'],it:[
+ ['🧶 <b>Lana</b>',0],['🐛 <b>Seda</b>',0],['🐄 <b>Pieles</b>',0],['🌳 <b>Madera</b>',1],['☁️ <b>Algodón</b>',1],['🍾 <b>Corcho</b>',1],['🌾 <b>Lino</b>',1],
+ ['🏖️ <b>Arena</b>',2],['🪨 <b>Mármol</b>',2],['🟤 <b>Arcilla</b>',2],['🛢️ <b>Petróleo</b>',2]]},
+{id:'s3',t:'¿Qué es?',tipo:'sel',op:['Materia prima','Material','Producto'],it:[
+ ['🛢️ <b>Petróleo</b>',0],['🌳 <b>Tronco</b> de un árbol',0],['⛏️ <b>Mineral</b> de cobre',0],['🐑 <b>Lana</b> de oveja',0],
+ ['🔩 <b>Láminas</b> de hierro',1],['🪵 <b>Tablero</b> de madera',1],['📄 <b>Papel</b>',1],['🔷 <b>Vidrio</b>',1],
+ ['🪑 <b>Mesa</b>',2],['🍷 <b>Cristalería</b>',2],['🖊️ <b>Bolígrafo</b>',2],['👕 <b>Camiseta</b>',2]]},
+{id:'s4',t:'Grupos',tipo:'caja',op:[['🪵 Maderas','#a0522d'],['🔩 Metales','#5c6b7a'],['🧴 Plásticos','#c2255c'],['🧵 Textiles','#7048e8'],['🏺 Cerámicos','#d9480f'],['🪨 Pétreos','#495057']],it:[
+ ['Contrachapado',0],['Cartón',0],['Acero',1],['Latón',1],['PVC',2],['Celofán',2],['Seda',3],['Nailon',3],['Porcelana',4],['Ladrillo',4],['Mármol',5],['Vidrio',5]]},
+{id:'s5',t:'Puzle',tipo:'orden',it:['🐑 La oveja tiene lana en su cuerpo','✂️ Se esquila la oveja: se obtiene la lana (materia prima)','🧼 Se lava y se peina la lana','🧶 Se hila: la lana se convierte en hilo (material)','🪡 Se teje el hilo para hacer la tela','🧥 Se cose el jersey (producto)']},
+{id:'s6',t:'Reto',tipo:'fill',txt:'Las {0} se sacan directamente de la naturaleza. Pueden ser de origen animal, {1} o mineral. Al transformarlas obtenemos los {2}, como el vidrio, que se fabrica con {3}. Con los materiales se fabrican los {4} tecnológicos. Los plásticos se obtienen sobre todo del {5}.',
+ h:[[['materias primas','máquinas','herramientas'],0],[['vegetal','metálico','plástico'],0],[['materiales','productos','residuos'],0],[['arena','lana','madera'],0],[['productos','minerales','árboles'],0],[['petróleo','algodón','granito'],0]]}];
+const ST={};
+/* ---- Construcción ---- */
+let selT=null;
+function build(a){const Q=$('#'+a.id+' .q');let h='';
+ if(a.tipo=='mc'){a.it.forEach((x,i)=>{const o=mix(x[1].map((t,k)=>[t,k]));h+='<div class="card act"><h4>'+(i+1)+'. '+x[0]+'</h4>'+o.map(([t,k])=>'<label><input type="radio" name="'+a.id+i+'" value="'+k+'"> '+t.replace(/<\/?b>/g,'')+'</label>').join('')+'</div>'})}
+ if(a.tipo=='sel'){h='<div class="card act">'+mix(a.it.map((x,i)=>[x,i])).map(([x,i])=>'<div class="row it"><span>'+x[0]+'</span><select data-i="'+i+'"><option value="">— elige —</option>'+a.op.map((o,k)=>'<option value="'+k+'">'+o+'</option>').join('')+'</select></div>').join('')+'</div>'}
+ if(a.tipo=='fill'){h='<div class="card act fill">'+a.txt.replace(/\{(\d)\}/g,(m,n)=>{const[o]=a.h[n];return '<select data-i="'+n+'"><option value="">— — —</option>'+mix(o.map((t,k)=>[t,k])).map(([t,k])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select>'})+'</div>'}
+ if(a.tipo=='caja'){h='<div class="card act"><b>Etiquetas:</b><div class="bank">'+mix(a.it.map((x,i)=>[x,i])).map(([x,i])=>'<span class="tg" data-i="'+i+'">'+x[0]+'</span>').join('')+'</div><div class="boxes">'+a.op.map((o,k)=>'<div class="box" data-k="'+k+'" style="--x:'+o[1]+'"><b>'+o[0]+'</b><div class="drop"></div></div>').join('')+'</div></div>'}
+ if(a.tipo=='orden'){let o;do{o=mix(a.it.map((t,i)=>i))}while(o.every((v,k)=>v==k));h='<div class="card act"><ol class="ord">'+o.map(i=>'<li data-i="'+i+'"><span class="n"></span><span class="tx">'+a.it[i]+'</span><button class="mv" data-d="-1" aria-label="Subir">▲</button><button class="mv" data-d="1" aria-label="Bajar">▼</button></li>').join('')+'</ol></div>'}
+ h+='<button class="b ck">✔ Comprobar</button><span class="int">Intentos: 0 de '+INTENTOS+'</span><div class="fb"></div>';Q.innerHTML=h;if(window.supA)supA(a,Q);
+ /* interacción de las cajas */
+ if(a.tipo=='caja'){const bank=Q.querySelector('.bank');
+  Q.querySelectorAll('.tg').forEach(t=>t.onclick=e=>{e.stopPropagation();
+   if(selT&&selT!==t&&Q.contains(selT)&&t.parentElement.classList.contains('drop')){t.parentElement.appendChild(selT);selT.classList.remove('sel','ok','ko');selT=null;return}
+   if(t.parentElement.classList.contains('drop')){bank.appendChild(t);t.classList.remove('ok','ko','sel');if(selT===t)selT=null;return}
+   if(selT===t){t.classList.remove('sel');selT=null;return}if(selT)selT.classList.remove('sel');selT=t;t.classList.add('sel')});
+  Q.querySelectorAll('.box').forEach(b=>b.onclick=()=>{if(!selT||!Q.contains(selT))return;b.querySelector('.drop').appendChild(selT);selT.classList.remove('sel','ok','ko');selT=null})}
+ /* interacción del puzle */
+ if(a.tipo=='orden'){const ol=Q.querySelector('.ord');const num=()=>ol.querySelectorAll('li').forEach((li,k)=>li.querySelector('.n').textContent=(k+1)+'.');num();
+  ol.onclick=e=>{const b=e.target.closest('.mv');if(!b)return;const li=b.closest('li');li.parentElement.querySelectorAll('li').forEach(x=>x.classList.remove('ok','ko'));
+   if(b.dataset.d=='-1'&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);if(b.dataset.d=='1'&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);num()}}
+ const bc=Q.querySelector('.ck'),fb=Q.querySelector('.fb'),ic=Q.querySelector('.int');let used=0;
+ bc.onclick=()=>{let ok=0,n=0;
+  if(a.tipo=='mc'){if(Q.querySelectorAll('input:checked').length<a.it.length){fb.style.color='var(--ko)';fb.textContent='⚠️ Responde todas las preguntas antes de comprobar.';return}}
+  if(a.tipo=='sel'||a.tipo=='fill'){if([...Q.querySelectorAll('select')].some(s=>!s.value)){fb.style.color='var(--ko)';fb.textContent='⚠️ Completa todo antes de comprobar.';return}}
+  if(a.tipo=='caja'){if(Q.querySelector('.bank .tg')){fb.style.color='var(--ko)';fb.textContent='⚠️ Coloca todas las etiquetas en una caja antes de comprobar.';return}}
+  used++;
+  if(a.tipo=='mc'){Q.querySelectorAll('.act').forEach((c,i)=>{const r=c.querySelector('input:checked');const b=r&&+r.value===a.it[i][2];n++;if(b)ok++;c.classList.toggle('ok',b);c.classList.toggle('ko',!b)})}
+  else if(a.tipo=='caja'){Q.querySelectorAll('.box').forEach(bx=>bx.querySelectorAll('.tg').forEach(t=>{const b=a.it[+t.dataset.i][1]==+bx.dataset.k;n++;if(b)ok++;t.classList.toggle('ok',b);t.classList.toggle('ko',!b)}))}
+  else if(a.tipo=='orden'){Q.querySelectorAll('.ord li').forEach((li,k)=>{const b=+li.dataset.i===k;n++;if(b)ok++;li.classList.toggle('ok',b);li.classList.toggle('ko',!b)})}
+  else{Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i,sol=a.tipo=='sel'?a.it[i][1]:a.h[i][1];const b=+s.value===sol;n++;if(b)ok++;s.classList.toggle('ok',b);s.classList.toggle('ko',!b)})}
+  ST[a.id]=[ok,n,used];ic.textContent='Intentos: '+used+' de '+INTENTOS;
+  const fin=ok==n||used>=INTENTOS;
+  fb.innerHTML=(ok==n?'🎉 ¡Perfecto! ':'')+'Has acertado <b>'+ok+' de '+n+'</b>.'+(fin?(ok<n?' Has gastado tus intentos: esta es tu nota en esta actividad.':''):' Revisa las marcadas en rojo. Te queda <b>1 intento</b>.');
+  fb.style.color=ok==n?'var(--ok)':'var(--ko)';
+  if(fin){bc.disabled=true;Q.classList.add('locked');Q.querySelectorAll('select,input').forEach(e=>e.disabled=true);$('#nv').children[A.indexOf(a)].classList.add('dn');
+   fb.insertAdjacentHTML('beforeend',' <button class="b nx">Siguiente ▶</button>');fb.querySelector('.nx').onclick=()=>go(A.indexOf(a)+1)}
+  else{bc.disabled=true;let t=ESPERA;bc.textContent='⏳ Espera '+t+' s';const r=setInterval(()=>{t--;if(t<=0){clearInterval(r);bc.disabled=false;bc.textContent='✔ Comprobar'}else bc.textContent='⏳ Espera '+t+' s'},1000)}
+  res()}}
+A.forEach(build);
+/* ---- Actividad 7: escribir sin pegar ---- */
+const tx=$('#txt'),wc=()=>(tx.value.trim().match(/\S+/g)||[]).length;let prev='';
+const aviso=m=>{$('#warn').textContent=m;setTimeout(()=>{if($('#warn').textContent==m)$('#warn').textContent=''},3500)};
+['paste','drop','dragover'].forEach(ev=>tx.addEventListener(ev,e=>{e.preventDefault();aviso('✋ Aquí no se puede pegar: escribe con tus palabras.')}));
+tx.addEventListener('contextmenu',e=>e.preventDefault());
+tx.addEventListener('beforeinput',e=>{if(/insertFromPaste|insertFromDrop|insertReplacementText/.test(e.inputType)&&e.inputType!='insertReplacementText'){e.preventDefault();aviso('✋ Aquí no se puede pegar: escribe con tus palabras.')}});
+tx.addEventListener('input',()=>{if(tx.value.length-prev.length>25){tx.value=prev;aviso('✋ Escribe letra a letra, sin pegar texto.')}prev=tx.value;const n=wc();$('#cnt').textContent=n+' palabras · mínimo '+MINP;$('#cnt').style.color=n>=MINP?'var(--ok)':'#556';res()});
+$('#tok').onclick=()=>{const n=wc();if(n<MINP){$('#tfb').style.color='var(--ko)';$('#tfb').textContent='⚠️ Te faltan '+(MINP-n)+' palabras.';return}
+ $('#tfb').style.color='var(--ok)';$('#tfb').innerHTML='✅ Respuesta guardada. Aparecerá en el PDF. <button class="b nx">Ver resultado ▶</button>';$('#tfb .nx').onclick=()=>go(secs.length-1);$('#nv').children[A.length].classList.add('dn');res()};
+/* ---- Navegación ---- */
+const secs=[...A.map(a=>[a.id,(A.indexOf(a)+1)+'. '+a.t]),['s7','7. Explica'],['res','📄 Resultado']];
+$('#nv').innerHTML=secs.map(s=>'<button>'+s[1]+'</button>').join('')+'<a href="1-naturaleza-producto.html#tareas">📘 Apuntes</a><a href="index.html">🏠 Inicio</a>';
+function go(i){$$('main>section').forEach((s,k)=>s.classList.toggle('on',k==i));$$('#nv button').forEach((b,k)=>b.classList.toggle('on',k==i));if(i==secs.length-1)res();window.scrollTo({top:0,behavior:'smooth'})}
+$$('#nv button').forEach((b,i)=>b.onclick=()=>go(i));go(0);
+/* ---- Resultado ---- */
+function res(){let tot=0;$('#rt').innerHTML='<tr><th>Actividad</th><th>Aciertos</th><th>Intentos</th></tr>'+A.map(a=>{const s=ST[a.id];const n=a.tipo=='fill'?a.h.length:a.it.length;const ok=s?s[0]:0;tot+=ok/n;return '<tr><td>'+$('#'+a.id+' h2').textContent+'</td><td>'+(s?ok+' / '+n:'sin hacer')+'</td><td>'+(s?s[2]:0)+' de '+INTENTOS+'</td></tr>'}).join('');
+ const nota=Math.round(tot/A.length*100)/10;$('#rnota').textContent=String(nota).replace('.',',');$('#rbar').style.width=nota*10+'%';
+ $('#rtxt').textContent=tx.value.trim()?tx.value.trim()+'\n\n('+wc()+' palabras)':'— sin responder —';
+ $('#rn').textContent=$('#nom').value||'—';$('#rg').textContent=$('#gru').value||'—';$('#rf').textContent=new Date().toLocaleDateString('es-ES')}
+['nom','gru'].forEach(i=>$('#'+i).oninput=res);res();
+</script><script>
+window.L1A={
+en:{
+s1:{tip:'Choose the correct answer and press <b>Comprobar</b> (check). You only have <b>2 tries</b>.',it:[
+ ['A raw material (materia prima) is…',['something taken directly from nature','an object made in a factory','a type of plastic']],
+ ['A material is…',['a finished object','a raw material that has been transformed and is ready to make things','a plant']],
+ ['A technological product (producto tecnológico) is…',['an object made to meet a need','a rock from a quarry','oil']],
+ ['Which one is NOT from plants (vegetal)?',['cork','silk','cotton']],
+ ['Most plastics come from…',['cotton','oil (petróleo)','marble']],
+ ['Ceramics (cerámicos) are made with…',['clay baked in an oven','sheep wool','melted iron']]]},
+s2:{tip:'What is the <b>origin</b> of each raw material? Animal, vegetable (vegetal = from plants) or mineral (from the ground).',op:['animal','plant','mineral'],it:['wool','silk','leather','wood','cotton','cork','flax','sand','marble','clay','oil']},
+s3:{tip:'<b>Materia prima</b> = raw material (as it comes from nature). <b>Material</b> = already transformed. <b>Producto</b> = finished object.',op:['raw material','material','product'],it:['oil','tree trunk','copper ore','sheep wool','iron sheets','wooden board','paper','glass','table','glassware','pen','T-shirt']},
+s4:{tip:'Tap a <b>label</b> and then tap the <b>box</b> of its group: woods, metals, plastics, textiles, ceramics, stone materials (pétreos). Tap it again to take it out.',w:{'Contrachapado':'plywood','Cartón':'cardboard','Acero':'steel','Latón':'brass','PVC':'PVC','Celofán':'cellophane','Seda':'silk','Nailon':'nylon','Porcelana':'porcelain','Ladrillo':'brick','Mármol':'marble','Vidrio':'glass'}},
+s5:{tip:'Put the steps in order with ▲ and ▼, from the sheep to the jumper (jersey).',it:['The sheep has wool on its body','We shear the sheep: we get wool (raw material)','The wool is washed and combed','It is spun: the wool becomes yarn (material)','The yarn is woven into cloth','The jumper is sewn (product)']},
+s6:{tip:'Choose the missing word for each gap.',txt:'___ are taken directly from nature. They can be animal, ___ or mineral. When we transform them we get ___, like glass, which is made with ___. With materials we make technological ___. Plastics come mainly from ___.',h:[{'materias primas':'raw materials','máquinas':'machines','herramientas':'tools'},{'vegetal':'plant','metálico':'metallic','plástico':'plastic'},{'materiales':'materials','productos':'products','residuos':'waste'},{'arena':'sand','lana':'wool','madera':'wood'},{'productos':'products','minerales':'minerals','árboles':'trees'},{'petróleo':'oil','algodón':'cotton','granito':'granite'}]},
+s7:'Choose an object from your home. Explain: 1. What object is it and what material is it made of? 2. What raw material does it come from? Animal, plant or mineral? 3. Why is it made with that material? You can write in Spanish or English. You <b>cannot paste</b> text here.',
+res:'Write your <b>name</b> and <b>group</b> at the top. Press <b>Descargar PDF</b>, choose <b>Save as PDF</b> and hand it in on <b>Classroom</b>.'},
+ar:{
+s1:{tip:'اختر الجواب الصحيح واضغط <b>Comprobar</b> (تحقّق). لديك <b>محاولتان</b> فقط.',it:[
+ ['المادة الخام (materia prima) هي…',['شيء نأخذه مباشرة من الطبيعة','شيء مصنوع في مصنع','نوع من البلاستيك']],
+ ['المادة (material) هي…',['شيء جاهز','مادة خام تم تحويلها وأصبحت جاهزة للتصنيع','نبتة']],
+ ['المنتَج التكنولوجي (producto tecnológico) هو…',['شيء مصنوع لتلبية حاجة','صخرة من مقلع','النفط']],
+ ['أيّ واحد ليس من أصل نباتي (vegetal)؟',['الفلّين','الحرير','القطن']],
+ ['معظم أنواع البلاستيك تأتي من…',['القطن','النفط (petróleo)','الرخام']],
+ ['الخزف (cerámicos) يُصنع من…',['طين مطبوخ في فرن','صوف الغنم','حديد منصهر']]]},
+s2:{tip:'ما <b>أصل</b> كل مادة خام؟ حيواني (animal)، نباتي (vegetal)، أو معدني (mineral) من الأرض.',op:['حيواني','نباتي','معدني'],it:['صوف','حرير','جلود','خشب','قطن','فلّين','كتّان','رمل','رخام','طين','نفط']},
+s3:{tip:'<b>Materia prima</b> = مادة خام كما هي في الطبيعة. <b>Material</b> = مادة محوَّلة. <b>Producto</b> = شيء جاهز.',op:['مادة خام','مادة','منتَج'],it:['نفط','جذع شجرة','خام النحاس','صوف الغنم','صفائح حديد','لوح خشب','ورق','زجاج','طاولة','أواني زجاجية','قلم','قميص']},
+s4:{tip:'اضغط على <b>بطاقة</b> ثم اضغط على <b>صندوق</b> مجموعتها: أخشاب، معادن، بلاستيك، منسوجات، خزف، مواد حجرية (pétreos). اضغط عليها مرة أخرى لإخراجها.',w:{'Contrachapado':'خشب رقائقي','Cartón':'كرتون','Acero':'فولاذ','Latón':'نحاس أصفر','PVC':'PVC','Celofán':'سيلوفان','Seda':'حرير','Nailon':'نايلون','Porcelana':'بورسلين','Ladrillo':'طوب','Mármol':'رخام','Vidrio':'زجاج'}},
+s5:{tip:'رتّب الخطوات بالأسهم ▲ و ▼، من الخروف إلى الكنزة (jersey).',it:['للخروف صوف على جسمه','نجزّ صوف الخروف: نحصل على الصوف (مادة خام)','يُغسل الصوف ويُمشَّط','يُغزل: يصبح الصوف خيطًا (مادة)','يُنسج الخيط ليصبح قماشًا','تُخاط الكنزة (منتَج)']},
+s6:{tip:'اختر الكلمة الناقصة لكل فراغ.',txt:'___ نأخذها مباشرة من الطبيعة. أصلها حيواني أو ___ أو معدني. عندما نحوّلها نحصل على ___، مثل الزجاج المصنوع من ___. بالمواد نصنع ___ التكنولوجية. البلاستيك يأتي غالبًا من ___.',h:[{'materias primas':'المواد الخام','máquinas':'آلات','herramientas':'أدوات'},{'vegetal':'نباتي','metálico':'معدني','plástico':'بلاستيكي'},{'materiales':'المواد','productos':'المنتجات','residuos':'النفايات'},{'arena':'الرمل','lana':'الصوف','madera':'الخشب'},{'productos':'المنتجات','minerales':'المعادن','árboles':'الأشجار'},{'petróleo':'النفط','algodón':'القطن','granito':'الغرانيت'}]},
+s7:'اختر شيئًا من بيتك واشرح: 1. ما هو الشيء ومن أيّ مادة هو مصنوع؟ 2. من أيّ مادة خام تأتي هذه المادة؟ حيواني أو نباتي أو معدني؟ 3. لماذا يُصنع من هذه المادة؟ يمكنك الكتابة بالإسبانية أو بالعربية. <b>لا يمكن لصق</b> نص هنا.',
+res:'اكتب <b>اسمك</b> و<b>صفّك</b> في الأعلى. اضغط <b>Descargar PDF</b>، اختر <b>حفظ بصيغة PDF</b> وسلّمه في <b>Classroom</b>.'}};
+
+window.onLang=function(l){if(typeof A==='undefined')return;A.forEach(a=>supA(a,document.querySelector('#'+a.id+' .q')));['s7','res'].forEach(id=>{const r=document.getElementById(id);if(l!='es'&&L1A[l]&&L1A[l][id])r.querySelector('h2').after(l1box(l,'<span class="l1t">'+L1TIT[l]+'</span>'+L1A[l][id]))})};
+/* ===== Apoyo en otros idiomas (inglés / árabe). El español siempre se mantiene visible. ===== */
+(function(){
+const TIT={en:'🇬🇧 Help in English',ar:'🌍 مساعدة بالعربية'};
+let cur='es';try{cur=localStorage.getItem('mec-lang')||'es'}catch(e){}
+const hd=document.querySelector('header');
+const bar=document.createElement('div');bar.className='lang noprint';bar.setAttribute('aria-label','Idioma / Language / اللغة');
+bar.innerHTML='<button data-l="es" title="Español">ES</button><button data-l="en" title="English">EN</button><button data-l="ar" title="العربية">ع</button>';
+hd.appendChild(bar);
+const box=(l,html,extra)=>{const d=document.createElement('div');d.className='l1'+(extra?' '+extra:'');if(l=='ar')d.dir='rtl';d.innerHTML=html;return d};
+window.LANG=()=>cur;
+window.l1box=box;window.L1TIT=TIT;
+function apply(l){cur=l;try{localStorage.setItem('mec-lang',l)}catch(e){}
+ bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+ document.querySelectorAll('.l1,.l1o').forEach(e=>e.remove());
+ document.querySelectorAll('option[data-t]').forEach(o=>o.textContent=o.dataset.t);
+ if(l=='es'){if(window.onLang)window.onLang(l);return}
+ const L=(window.L1||{})[l];
+ if(L)for(const id in L){const s=document.getElementById(id);if(!s)continue;const h=s.querySelector('h2');const d=box(l,'<span class="l1t">'+TIT[l]+'</span>'+L[id]);h?h.after(d):s.prepend(d)}
+ if(window.onLang)window.onLang(l)}
+bar.querySelectorAll('button').forEach(b=>b.onclick=()=>apply(b.dataset.l));
+window.applyLang=apply;
+apply(cur);
+})();
+/* Actividades: apoyo dentro de cada pregunta */
+function supA(a,Q){const l=window.LANG?LANG():'es';if(l=='es'||!window.L1A||!L1A[l])return;const T=L1A[l][a.id];if(!T)return;
+ const sec=document.getElementById(a.id);if(T.tip&&!sec.querySelector(':scope>.l1')){sec.querySelector('h2').after(l1box(l,'<span class="l1t">'+L1TIT[l]+'</span>'+T.tip))}
+ if(a.tipo=='mc'){Q.querySelectorAll('.act').forEach((c,i)=>{const t=T.it[i];if(!t)return;c.querySelector('h4').after(l1box(l,t[0]));c.querySelectorAll('label').forEach(lb=>{const k=+lb.querySelector('input').value;if(t[1][k].trim()===lb.textContent.trim())return;const sp=document.createElement('span');sp.className='l1o';sp.style.marginLeft='14px';sp.style.display='inline-block';if(l=='ar')sp.dir='rtl';sp.textContent=t[1][k];lb.appendChild(sp)})})}
+ if(a.tipo=='sel'){Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i;const sp=s.closest('.row').querySelector('span');if(T.it[i])sp.appendChild(l1box(l,T.it[i]));s.querySelectorAll('option').forEach((o,k)=>{if(!k)return;o.dataset.t=o.dataset.t||o.textContent;o.textContent=o.dataset.t+' · '+T.op[k-1]})})}
+ if(a.tipo=='caja'){Q.querySelectorAll('.tg').forEach(t=>{const w=T.w&&T.w[t.firstChild.textContent.trim()];if(w&&w!==t.firstChild.textContent.trim()){const s=document.createElement('small');s.className='l1o';s.textContent=' · '+w;t.appendChild(s)}})}
+ if(a.tipo=='orden'){Q.querySelectorAll('.ord li').forEach(li=>{const t=T.it[+li.dataset.i];if(t){const s=document.createElement('span');s.className='l1o';s.style.display='block';if(l=='ar')s.dir='rtl';s.textContent=t;li.querySelector('.tx').appendChild(s)}})}
+ if(a.tipo=='fill'){const c=Q.querySelector('.fill');c.after(l1box(l,T.txt));Q.querySelectorAll('select').forEach(s=>{const i=+s.dataset.i;s.querySelectorAll('option').forEach(o=>{if(!o.value)return;o.dataset.t=o.dataset.t||o.textContent;const tr=(T.h&&T.h[i]&&T.h[i][o.dataset.t]);if(tr)o.textContent=o.dataset.t+' · '+tr})})}}
+</script>
+</body></html>
